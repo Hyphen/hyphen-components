@@ -12,3 +12,12 @@
   width: 1px;
   white-space: nowrap;
 }
+
+// Keep the full focus indicator inside scroll containers.
+@mixin text-field-focus {
+  $focus-color: var(--form-control-focus-ring-color, var(--color-border-focus));
+  border-color: $focus-color;
+  outline: 2px solid $focus-color;
+  outline-offset: -2px;
+  box-shadow: var(--form-control-box-shadow-focus, none);
+}
