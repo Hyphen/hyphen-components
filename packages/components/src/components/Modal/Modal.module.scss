@@ -61,6 +61,7 @@
     background-color: var(--color-background-modal);
     padding: 0;
     width: 100%;
+    max-height: 100%;
     border-radius: var(--size-border-radius-md) var(--size-border-radius-md) 0 0;
 
     :global {
@@ -132,4 +133,22 @@
       }
     }
   }
+}
+
+/* A form may wrap the body and footer, or all three modal sections. */
+:where(.modal-layout *:has(.modal-body)) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.modal-body {
+  overscroll-behavior: contain;
+  /* Give outside focus rings room without changing the caller's content alignment. */
+  padding: 4px;
+  margin: -4px;
+}
+
+:global(.dark) .modal-body {
+  scrollbar-color: var(--color-base-grey-400) var(--color-background-scrollbar-track);
 }

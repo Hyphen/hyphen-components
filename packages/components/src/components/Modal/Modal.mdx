@@ -20,7 +20,7 @@ Modal consists of three child components that are automatically included with th
 
 ## Basic Usage
 
-In order to hide or show the Modal, set the Modal's `isOpen` prop to `true` or `false`.
+Set `isOpen` to show or hide the modal. By default it opens over the page using a portal in `document.body`. Pass `containerRef` to scope it to a specific element.
 
 <Canvas of={Stories.BasicUsage} />
 
@@ -31,6 +31,8 @@ In order to hide or show the Modal, set the Modal's `isOpen` prop to `true` or `
 ## Body and Footer
 
 Use the `Modal.Body` and `Modal.Footer` to add body and footer content. These components simply wrap your content in consistent padding, otherwise you can pass whatever you want as content.
+
+Open the example below and scroll through the handoff checklist to the Notes field. Only the body scrolls. The title, close button, and footer actions stay in view. In dark mode, the scrollbar track blends into the modal surface.
 
 <Canvas of={Stories.BodyAndFooter} />
 

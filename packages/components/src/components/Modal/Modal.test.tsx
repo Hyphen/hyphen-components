@@ -216,7 +216,7 @@ describe('Modal', () => {
       expect(modal).toHaveClass('overflow-visible');
     });
 
-    test('applies default overflow hidden', () => {
+    test('scrolls oversized dialogs by default', () => {
       render(
         <Modal isOpen onDismiss={() => {}} ariaLabel="testDefaultOverflow">
           test modal
@@ -224,7 +224,7 @@ describe('Modal', () => {
       );
 
       const modal = screen.getByRole('dialog');
-      expect(modal).toHaveClass('overflow-hidden');
+      expect(modal).toHaveClass('overflow-auto');
     });
 
     test('applies background color', () => {
@@ -577,7 +577,7 @@ describe('Modal', () => {
   });
 
   describe('Modal.Body defaults', () => {
-    test('applies default flex, overflow, and height', () => {
+    test('makes the body the default scroll area', () => {
       render(
         <Modal isOpen onDismiss={() => {}} ariaLabel="test">
           <Modal.Body data-testid="modal-body">Body content</Modal.Body>
@@ -585,7 +585,7 @@ describe('Modal', () => {
       );
 
       const body = screen.getByTestId('modal-body');
-      expect(body).toHaveClass('flex-auto', 'overflow-auto', 'h-100');
+      expect(body).toHaveClass('overflow-auto');
     });
 
     test('allows overriding default props', () => {
@@ -603,7 +603,8 @@ describe('Modal', () => {
       );
 
       const body = screen.getByTestId('modal-body');
-      expect(body).toHaveClass('flex-none', 'overflow-hidden', 'h-50');
+      expect(body).toHaveClass('overflow-hidden');
+      expect(body.parentElement).toHaveClass('flex-none', 'h-50');
     });
   });
 

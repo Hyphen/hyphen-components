@@ -13,11 +13,20 @@ describe('ModalBody', () => {
     expect(container.children[0].classList).toContain('flex-auto');
   });
 
-  test('applies custom overflow value', () => {
-    const { container } = render(
-      <ModalBody overflow="hidden">test modal</ModalBody>
+  test('scrolls independently when its height is limited', () => {
+    const { getByTestId } = render(
+      <ModalBody data-testid="body" maxHeight="240px" />
     );
-    expect(container.children[0].classList).toContain('overflow-hidden');
+    expect(getByTestId('body')).toHaveClass('overflow-auto');
+  });
+
+  test('applies custom overflow value', () => {
+    const { getByTestId } = render(
+      <ModalBody data-testid="body" overflow="hidden">
+        test modal
+      </ModalBody>
+    );
+    expect(getByTestId('body')).toHaveClass('overflow-hidden');
   });
 
   test('applies custom height value', () => {
@@ -28,11 +37,9 @@ describe('ModalBody', () => {
   });
 
   test('applies additional props to Box component', () => {
-    const { container } = render(
+    const { getByTestId } = render(
       <ModalBody data-testid="modal-body">test modal</ModalBody>
     );
-    expect(container.children[0].getAttribute('data-testid')).toBe(
-      'modal-body'
-    );
+    expect(getByTestId('modal-body')).toHaveClass('overflow-auto');
   });
 });
