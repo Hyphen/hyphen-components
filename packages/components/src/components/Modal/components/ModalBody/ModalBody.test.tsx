@@ -13,25 +13,11 @@ describe('ModalBody', () => {
     expect(container.children[0].classList).toContain('flex-auto');
   });
 
-  test.each([undefined, '0'] as const)(
-    'reserves room for the outside ring with padding %s',
-    (padding) => {
-      const { getByTestId } = render(
-        <ModalBody data-testid="body" padding={padding} />
-      );
-      const body = getByTestId('body');
-      expect(body).toHaveClass('overflow-auto', 'p-xs');
-      expect(body).toHaveClass('focus-gutter');
-    }
-  );
-
-  test('keeps explicit body spacing', () => {
+  test('scrolls independently when its height is limited', () => {
     const { getByTestId } = render(
-      <ModalBody data-testid="body" padding="sm" margin="lg" />
+      <ModalBody data-testid="body" maxHeight="240px" />
     );
-    const body = getByTestId('body');
-    expect(body).toHaveClass('p-sm', 'm-lg');
-    expect(body).not.toHaveClass('focus-gutter');
+    expect(getByTestId('body')).toHaveClass('overflow-auto');
   });
 
   test('applies custom overflow value', () => {

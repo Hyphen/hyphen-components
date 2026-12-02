@@ -105,7 +105,7 @@ export const ModalBaseComponent = forwardRef<
       isOpen,
       maxWidth = undefined,
       onDismiss,
-      overflow = 'hidden',
+      overflow = 'auto',
       style,
       ...restProps
     },
@@ -162,7 +162,8 @@ export const ModalBaseComponent = forwardRef<
                 aria-label={ariaLabel}
                 aria-labelledby={ariaLabelledBy}
                 background={background}
-                height="100"
+                minHeight="100%"
+                flex="none"
                 padding={{ base: '2xl', tablet: '4xl' }}
                 gap="3xl"
               >

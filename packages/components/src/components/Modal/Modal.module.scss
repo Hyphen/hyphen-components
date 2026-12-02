@@ -61,6 +61,7 @@
     background-color: var(--color-background-modal);
     padding: 0;
     width: 100%;
+    max-height: 100%;
     border-radius: var(--size-border-radius-md) var(--size-border-radius-md) 0 0;
 
     :global {
@@ -131,20 +132,5 @@
         width: 50vw;
       }
     }
-  }
-}
-
-.modal-body {
-  scroll-padding: var(--size-spacing-xs);
-  scroll-snap-type: y proximity;
-
-  /* Leave room for outside rings when tabbing into the scrollable body. */
-  :where(input, textarea):focus-visible {
-    scroll-snap-align: center;
-  }
-
-  &.focus-gutter {
-    /* Borrow space from the modal padding to keep the field edges aligned. */
-    margin: calc(-1 * var(--size-spacing-xs));
   }
 }

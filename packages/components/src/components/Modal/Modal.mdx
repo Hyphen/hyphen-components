@@ -32,7 +32,7 @@ Set `isOpen` to show or hide the modal. By default it opens over the page using 
 
 Use the `Modal.Body` and `Modal.Footer` to add body and footer content. These components simply wrap your content in consistent padding, otherwise you can pass whatever you want as content.
 
-By default, the body reserves space for outside focus rings while keeping fields aligned with the header and footer. In dark mode the modal uses a darker surface than its text fields.
+The dialog scrolls when its contents exceed the available height. Fields can draw their outside focus rings into the dialog padding. To keep the header and footer in view while a long body scrolls independently, give `Modal.Body` a `maxHeight`, such as `"50dvh"`. In dark mode the modal uses a darker surface than its text fields.
 
 <Canvas of={Stories.BodyAndFooter} />
 
