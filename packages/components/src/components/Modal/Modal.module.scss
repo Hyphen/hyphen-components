@@ -148,3 +148,7 @@
   padding: 4px;
   margin: -4px;
 }
+
+:global(.dark) .modal-body {
+  scrollbar-color: var(--color-base-grey-400) var(--color-background-scrollbar-track);
+}

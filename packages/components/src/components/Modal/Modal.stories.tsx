@@ -200,6 +200,23 @@ BodyAndFooter.play = async ({ canvasElement }: StoryContext) => {
   await userEvent.click(done);
 };
 
+export const DarkScrollbar: Story = {
+  globals: { theme: 'dark' },
+  render: BodyAndFooter,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', {
+        name: 'Show Modal With Body and Footer',
+      })
+    );
+    const body = await within(canvasElement.ownerDocument.body).findByRole(
+      'region',
+      { name: 'Handoff details' }
+    );
+    await expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+  },
+};
+
 export const CloseButton = () => {
   const {
     isOpen: isModalOpen,
