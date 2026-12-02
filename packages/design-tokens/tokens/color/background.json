@@ -239,7 +239,7 @@
       },
       "modal": {
         "value": "{color.base.white}",
-        "darkValue": "{color.base.grey.700}"
+        "darkValue": "{color.base.grey.800}"
       },
       "toast": {
         "value": "{color.base.grey.700}",

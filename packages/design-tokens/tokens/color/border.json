@@ -17,10 +17,6 @@
         "value": "{color.base.grey.300}",
         "darkValue": "{color.base.grey.600}"
       },
-      "focus": {
-        "value": "{color.base.grey.500}",
-        "darkValue": "{color.base.grey.300}"
-      },
       "active": {
         "value": "{color.base.grey.400}",
         "darkValue": "{color.base.grey.700}"

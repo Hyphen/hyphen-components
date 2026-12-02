@@ -1,6 +1,8 @@
-import React, { useRef } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { Modal } from './Modal';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { TextInput } from '../TextInput/TextInput';
+import { TextareaInput } from '../TextareaInput/TextareaInput';
 import { Button } from '../Button/Button';
 import { useOpenClose } from '../../hooks/useOpenClose/useOpenClose';
 import { userEvent, within, expect } from 'storybook/test';
@@ -13,6 +15,29 @@ const meta: Meta<typeof Modal> = {
 export default meta;
 type Story = StoryObj<typeof Modal>;
 
+function ExampleBody() {
+  const id = useId();
+  const [name, setName] = useState('');
+  const [notes, setNotes] = useState('');
+
+  return (
+    <Modal.Body gap="xl">
+      <TextInput
+        id={`${id}-name`}
+        label="Name"
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+      />
+      <TextareaInput
+        id={`${id}-notes`}
+        label="Notes"
+        value={notes}
+        onChange={(event) => setNotes(event.target.value)}
+      />
+    </Modal.Body>
+  );
+}
+
 export const BasicUsage = () => {
   const {
     isOpen: isModalOpen,
@@ -20,10 +45,8 @@ export const BasicUsage = () => {
     handleClose: closeModal,
   } = useOpenClose();
 
-  const ref = useRef(null);
-
   return (
-    <div id="modalContainer" ref={ref}>
+    <>
       <Button variant="primary" onClick={openModal}>
         Show Modal
       </Button>
@@ -31,7 +54,6 @@ export const BasicUsage = () => {
         ariaLabelledBy="titleBasic"
         isOpen={isModalOpen}
         onDismiss={closeModal}
-        containerRef={ref}
       >
         <Modal.Header
           id="titleBasic"
@@ -40,7 +62,7 @@ export const BasicUsage = () => {
         >
           additional content in header
         </Modal.Header>
-        <Modal.Body>Modal content</Modal.Body>
+        <ExampleBody />
         <Modal.Footer>
           <Button variant="secondary" onClick={closeModal} shadow="sm">
             Cancel
@@ -50,7 +72,7 @@ export const BasicUsage = () => {
           </Button>
         </Modal.Footer>
       </Modal>
-    </div>
+    </>
   );
 };
 
@@ -61,7 +83,18 @@ export const OpenModal: Story = {
 
     await userEvent.click(canvas.getByText('Show Modal'));
 
-    await expect(canvas.getByText('Modal content')).toBeInTheDocument();
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole(
+      'dialog'
+    );
+    await expect(canvasElement).not.toContainElement(dialog);
+    const name = within(dialog).getByRole('textbox', { name: 'Name' });
+    const notes = within(dialog).getByRole('textbox', { name: 'Notes' });
+    await userEvent.type(name, 'Alex');
+    await userEvent.tab();
+    await expect(notes).toHaveFocus();
+    await userEvent.type(notes, 'Profile updated');
+    await expect(name).toHaveValue('Alex');
+    await expect(notes).toHaveValue('Profile updated');
   },
 };
 
@@ -86,7 +119,7 @@ export const BodyAndFooter = () => {
           title="The Modal Title"
           onDismiss={closeModal}
         />
-        <Modal.Body>Modal body content</Modal.Body>
+        <ExampleBody />
         <Modal.Footer>This is content in the modal footer</Modal.Footer>
       </Modal>
     </div>
@@ -110,7 +143,7 @@ export const CloseButton = () => {
         onDismiss={closeModal}
       >
         <Modal.Header id="header" onDismiss={closeModal} />
-        <Modal.Body>Modal content</Modal.Body>
+        <ExampleBody />
       </Modal>
     </div>
   );
@@ -132,7 +165,7 @@ export const WithoutHeader = () => {
         isOpen={isModalOpen}
         onDismiss={closeModal}
       >
-        <Modal.Body>Modal content</Modal.Body>
+        <ExampleBody />
         <Modal.Footer>
           <Button variant="secondary" onClick={closeModal} shadow="sm">
             Cancel
@@ -168,7 +201,7 @@ export const FullscreenMobile = () => {
           title="Fullscreen Modal on Mobile"
           onDismiss={closeModal}
         />
-        <Modal.Body>Modal content</Modal.Body>
+        <ExampleBody />
         <Modal.Footer>
           <Button variant="secondary" onClick={closeModal} shadow="sm">
             Cancel
@@ -207,7 +240,7 @@ export const MaxWidth = () => {
           title="The Modal Title"
           onDismiss={closeModal}
         />
-        <Modal.Body>Modal body content</Modal.Body>
+        <ExampleBody />
         <Modal.Footer>
           <Button
             variant="secondary"

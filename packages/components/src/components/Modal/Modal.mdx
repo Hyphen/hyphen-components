@@ -20,7 +20,7 @@ Modal consists of three child components that are automatically included with th
 
 ## Basic Usage
 
-In order to hide or show the Modal, set the Modal's `isOpen` prop to `true` or `false`.
+Set `isOpen` to show or hide the modal. By default it opens over the page using a portal in `document.body`. Pass `containerRef` to scope it to a specific element.
 
 <Canvas of={Stories.BasicUsage} />
 
@@ -32,7 +32,7 @@ In order to hide or show the Modal, set the Modal's `isOpen` prop to `true` or `
 
 Use the `Modal.Body` and `Modal.Footer` to add body and footer content. These components simply wrap your content in consistent padding, otherwise you can pass whatever you want as content.
 
-Full-width `TextInput` and `TextareaInput` controls draw their focus outline inside the field, so it stays visible at the edges of a scrollable `Modal.Body`. Set `--form-control-focus-ring-color` to customize the outline color.
+By default, the body reserves space for outside focus rings while keeping fields aligned with the header and footer. In dark mode the modal uses a darker surface than its text fields.
 
 <Canvas of={Stories.BodyAndFooter} />
 

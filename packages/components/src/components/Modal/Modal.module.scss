@@ -133,3 +133,18 @@
     }
   }
 }
+
+.modal-body {
+  scroll-padding: var(--size-spacing-xs);
+  scroll-snap-type: y proximity;
+
+  /* Leave room for outside rings when tabbing into the scrollable body. */
+  :where(input, textarea):focus-visible {
+    scroll-snap-align: center;
+  }
+
+  &.focus-gutter {
+    /* Borrow space from the modal padding to keep the field edges aligned. */
+    margin: calc(-1 * var(--size-spacing-xs));
+  }
+}
