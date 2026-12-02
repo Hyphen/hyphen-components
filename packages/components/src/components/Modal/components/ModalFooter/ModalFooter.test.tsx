@@ -8,15 +8,6 @@ describe('ModalFooter', () => {
     expect(getByText('test modal')).toBeInTheDocument();
   });
 
-  test('keeps the actions above scrolling content on an opaque surface', () => {
-    const { getByTestId } = render(<ModalFooter data-testid="footer" />);
-    expect(getByTestId('footer')).toHaveClass(
-      'position-sticky',
-      'z-index-sticky',
-      'background-color-modal'
-    );
-  });
-
   test('row direction class is applied by default', () => {
     const { container } = render(<ModalFooter>test modal</ModalFooter>);
     expect(container.firstChild).toHaveClass('flex-direction-row');

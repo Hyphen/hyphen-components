@@ -135,26 +135,16 @@
   }
 }
 
-.modal-layout {
-  --modal-padding: var(--size-spacing-2xl);
-  padding: var(--modal-padding);
-
-  @media (min-width: $size-breakpoint-tablet) {
-    --modal-padding: var(--size-spacing-4xl);
-  }
+/* A form may wrap the body and footer, or all three modal sections. */
+:where(.modal-layout *:has(.modal-body)) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
-.modal-footer {
-  bottom: var(--modal-padding);
-  flex-shrink: 0;
-
-  /* Cover the bottom padding while the body scrolls behind the footer. */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 100% 0 auto;
-    height: var(--modal-padding);
-    background: inherit;
-    pointer-events: none;
-  }
+.modal-body {
+  overscroll-behavior: contain;
+  /* Give outside focus rings room without changing the caller's content alignment. */
+  padding: 4px;
+  margin: -4px;
 }

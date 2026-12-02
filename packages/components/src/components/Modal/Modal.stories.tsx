@@ -1,6 +1,6 @@
 import React, { useId, useRef, useState } from 'react';
 import { Modal } from './Modal';
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj, StoryContext } from '@storybook/react-vite';
 import { TextInput } from '../TextInput/TextInput';
 import { TextareaInput } from '../TextareaInput/TextareaInput';
 import { Button } from '../Button/Button';
@@ -15,13 +15,23 @@ const meta: Meta<typeof Modal> = {
 export default meta;
 type Story = StoryObj<typeof Modal>;
 
-function ExampleBody({ children }: { children?: React.ReactNode }) {
+function ExampleBody({
+  children,
+  bodyLabel,
+}: {
+  children?: React.ReactNode;
+  bodyLabel?: string;
+}) {
   const id = useId();
   const [name, setName] = useState('');
   const [notes, setNotes] = useState('');
 
   return (
-    <Modal.Body gap="xl">
+    <Modal.Body
+      gap="xl"
+      role={bodyLabel ? 'region' : undefined}
+      aria-label={bodyLabel}
+    >
       <TextInput
         id={`${id}-name`}
         label="Name"
@@ -121,7 +131,7 @@ export const BodyAndFooter = () => {
           title="Review incident handoff"
           onDismiss={closeModal}
         />
-        <ExampleBody>
+        <ExampleBody bodyLabel="Handoff details">
           <section aria-label="Handoff checklist">
             <h3>Handoff checklist</h3>
             <ol>
@@ -159,6 +169,35 @@ export const BodyAndFooter = () => {
       </Modal>
     </div>
   );
+};
+
+BodyAndFooter.play = async ({ canvasElement }: StoryContext) => {
+  const canvas = within(canvasElement);
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Show Modal With Body and Footer' })
+  );
+  const dialog = await within(canvasElement.ownerDocument.body).findByRole(
+    'dialog'
+  );
+  const modal = within(dialog);
+  const body = modal.getByRole('region', { name: 'Handoff details' });
+  const heading = modal.getByRole('heading', {
+    name: 'Review incident handoff',
+  });
+  const done = modal.getByRole('button', { name: 'Done' });
+  const topInDialog = (element: HTMLElement) =>
+    element.getBoundingClientRect().top - dialog.getBoundingClientRect().top;
+  const headerTop = topInDialog(heading);
+  const footerTop = topInDialog(done);
+
+  body.scrollTop = body.scrollHeight;
+  await expect(body.scrollTop).toBeGreaterThan(0);
+  await expect(dialog.scrollHeight - dialog.clientHeight).toBeLessThanOrEqual(
+    1
+  );
+  await expect(topInDialog(heading)).toBeCloseTo(headerTop, 1);
+  await expect(topInDialog(done)).toBeCloseTo(footerTop, 1);
+  await userEvent.click(done);
 };
 
 export const CloseButton = () => {

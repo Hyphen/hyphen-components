@@ -162,9 +162,9 @@ export const ModalBaseComponent = forwardRef<
                 aria-label={ariaLabel}
                 aria-labelledby={ariaLabelledBy}
                 background={background}
-                minHeight="100%"
-                flex="none"
+                flex="auto"
                 className={styles['modal-layout']}
+                padding={{ base: '2xl', tablet: '4xl' }}
                 gap="3xl"
               >
                 {children}

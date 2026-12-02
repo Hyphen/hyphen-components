@@ -577,7 +577,7 @@ describe('Modal', () => {
   });
 
   describe('Modal.Body defaults', () => {
-    test('lets body content grow with the dialog', () => {
+    test('makes the body the default scroll area', () => {
       render(
         <Modal isOpen onDismiss={() => {}} ariaLabel="test">
           <Modal.Body data-testid="modal-body">Body content</Modal.Body>
@@ -585,7 +585,7 @@ describe('Modal', () => {
       );
 
       const body = screen.getByTestId('modal-body');
-      expect(body).toHaveClass('flex-auto', 'overflow-visible');
+      expect(body).toHaveClass('overflow-auto');
     });
 
     test('allows overriding default props', () => {
@@ -603,7 +603,8 @@ describe('Modal', () => {
       );
 
       const body = screen.getByTestId('modal-body');
-      expect(body).toHaveClass('flex-none', 'overflow-hidden', 'h-50');
+      expect(body).toHaveClass('overflow-hidden');
+      expect(body.parentElement).toHaveClass('flex-none', 'h-50');
     });
   });
 

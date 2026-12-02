@@ -1,26 +1,39 @@
 import React, { FC } from 'react';
+import classNames from 'classnames';
 import { Box, BoxProps } from '../../../Box/Box';
+import styles from '../../Modal.module.scss';
 
 export type ModalBodyProps = BoxProps;
 
 export const ModalBody: FC<ModalBodyProps> = ({
   children,
   flex = 'auto',
-  overflow,
+  overflow = 'auto',
+  margin,
+  padding,
+  height,
+  minHeight,
+  maxHeight,
+  className,
   style,
   ...props
-}) => {
-  const heightLimit =
-    props.maxHeight ?? style?.maxHeight ?? props.height ?? style?.height;
-
-  return (
+}) => (
+  <Box
+    flex={flex}
+    margin={margin}
+    padding={padding}
+    height={height}
+    minHeight={minHeight}
+    maxHeight={maxHeight}
+  >
     <Box
-      flex={flex}
-      overflow={overflow ?? (heightLimit != null ? 'auto' : 'visible')}
-      style={{ position: 'relative', ...style }}
       {...props}
+      flex="auto"
+      overflow={overflow}
+      className={classNames(styles['modal-body'], className)}
+      style={{ position: 'relative', ...style }}
     >
       {children}
     </Box>
-  );
-};
+  </Box>
+);
