@@ -15,7 +15,7 @@ const meta: Meta<typeof Modal> = {
 export default meta;
 type Story = StoryObj<typeof Modal>;
 
-function ExampleBody() {
+function ExampleBody({ children }: { children?: React.ReactNode }) {
   const id = useId();
   const [name, setName] = useState('');
   const [notes, setNotes] = useState('');
@@ -28,6 +28,7 @@ function ExampleBody() {
         value={name}
         onChange={(event) => setName(event.target.value)}
       />
+      {children}
       <TextareaInput
         id={`${id}-notes`}
         label="Notes"
@@ -113,14 +114,48 @@ export const BodyAndFooter = () => {
         ariaLabelledBy="titleFooterBody"
         isOpen={isModalOpen}
         onDismiss={closeModal}
+        style={{ maxHeight: 'min(70dvh, 28rem)' }}
       >
         <Modal.Header
           id="titleFooterBody"
-          title="The Modal Title"
+          title="Review incident handoff"
           onDismiss={closeModal}
         />
-        <ExampleBody />
-        <Modal.Footer>This is content in the modal footer</Modal.Footer>
+        <ExampleBody>
+          <section aria-label="Handoff checklist">
+            <h3>Handoff checklist</h3>
+            <ol>
+              {[
+                'Record when the first customer report arrived.',
+                'Identify the affected services and regions.',
+                'Link the alert that triggered the investigation.',
+                'Summarize the impact on customers.',
+                'List the deployments that preceded the incident.',
+                'Describe the mitigation that is currently in place.',
+                'Record the time the mitigation took effect.',
+                'Link the dashboard used to confirm recovery.',
+                'Note any alerts that are still firing.',
+                'List the remaining recovery tasks.',
+                'Assign an owner to each follow-up task.',
+                'Confirm who will send the next customer update.',
+              ].map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ol>
+          </section>
+        </ExampleBody>
+        <Modal.Footer
+          borderWidth="sm 0 0"
+          borderColor="subtle"
+          padding="lg 0 0"
+        >
+          <Button variant="secondary" onClick={closeModal}>
+            Cancel
+          </Button>
+          <Button variant="primary" onClick={closeModal}>
+            Done
+          </Button>
+        </Modal.Footer>
       </Modal>
     </div>
   );

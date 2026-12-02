@@ -164,7 +164,7 @@ export const ModalBaseComponent = forwardRef<
                 background={background}
                 minHeight="100%"
                 flex="none"
-                padding={{ base: '2xl', tablet: '4xl' }}
+                className={styles['modal-layout']}
                 gap="3xl"
               >
                 {children}
