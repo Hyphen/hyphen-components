@@ -35,6 +35,18 @@ describe('Icon', () => {
     expect(ref.current).toBeNull();
   });
 
+  test('table icon inherits its color from its parent', () => {
+    render(<Icon name="table" />);
+    const icon = screen.getByTestId('icon-testid--table');
+    const fills = Array.from(icon.querySelectorAll('[fill]')).map((element) =>
+      element.getAttribute('fill')
+    );
+
+    expect(fills.length).toBeGreaterThan(0);
+    expect(new Set(fills)).toEqual(new Set(['currentColor']));
+    expect(icon.querySelector('[stroke]')).toBeNull();
+  });
+
   test('fallback', () => {
     render(<Icon name={'does-not-exist' as 'user'} />);
     const icon = screen.getByText('???');
