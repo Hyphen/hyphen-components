@@ -29,8 +29,13 @@ import '@hyphen/hyphen-components/dist/css/reset.css';
 ### 4. Import Font (Optional)
 
 ```jsx
-import '@hyphen/hyphen-components/dist/css/fonts';
+import '@hyphen/hyphen-components/dist/css/fonts.css';
 ```
+
+`fonts.css` loads Geist and Geist Mono from separate `woff2` files, so the browser
+downloads only the weights a page uses. Text shows in a fallback font until they
+arrive. Your bundler copies the files for you. If you serve `fonts.css` without a
+bundler, serve `dist/fonts` next to `dist/css` as well.
 
 ### 5. Basic Usage
 

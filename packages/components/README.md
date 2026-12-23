@@ -24,6 +24,11 @@ import '@hyphen/hyphen-components/dist/css/index.css'; // Component CSS -- REQUI
 import '@hyphen/hyphen-components/dist/css/fonts.css'; // Included Font files -- OPTIONAL BUT ENCOURAGED
 ```
 
+`fonts.css` loads Geist and Geist Mono from separate `woff2` files, so the browser
+downloads only the weights a page uses. Text shows in a fallback font until they
+arrive. Your bundler copies the files for you. If you serve `fonts.css` without a
+bundler, serve `dist/fonts` next to `dist/css` as well.
+
 We recommend importing our global reset in order to maintain a consistent
 look of all components across applications.
 
