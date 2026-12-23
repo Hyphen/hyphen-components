@@ -1,5 +1,5 @@
 import { Box } from '../Box/Box';
-import { ICON_NAMES } from '@hyphen/hyphen-design-tokens/build/assets/icons';
+import { ICON_NAMES } from '../../lib/tokens';
 import type { IconName } from '../../types';
 import { Icon } from './Icon';
 import type { Meta } from '@storybook/react-vite';

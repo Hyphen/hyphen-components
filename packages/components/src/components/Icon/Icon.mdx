@@ -29,6 +29,17 @@ Similar to sizing, the color of the icon can be set on the Icon itself, or inher
 
 <Canvas of={Stories.Colors} />
 
+## Single Icons
+
+`Icon` looks icons up by name, so it includes the whole icon set. If an app needs only a few icons,
+import them one at a time from the design tokens package instead. They accept standard `svg` props.
+
+```jsx
+import { UserIcon } from '@hyphen/hyphen-design-tokens/build/assets/icons/react';
+
+<UserIcon aria-label="User" />;
+```
+
 ## Unknown Icon
 
 If a given icon name is not found in the dictionary, a red box with question marks will be displayed, as well as log an error to the console.
