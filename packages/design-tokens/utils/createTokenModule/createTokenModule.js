@@ -122,7 +122,9 @@ function createTokenModule() {
   ].join('');
 
   const typeNames = [
-    ...new Set(constants.flatMap(([, , type]) => type.match(/\b[A-Z]\w+/g))),
+    ...new Set(
+      constants.flatMap(([, , type]) => type.match(/\b[A-Z]\w+/g) ?? []),
+    ),
   ].filter((name) => name !== 'Record');
   const types = [
     HEADER,
