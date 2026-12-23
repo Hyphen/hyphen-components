@@ -13,7 +13,7 @@ import AsyncCreatableSelect, {
 import AsyncSelect from 'react-select/async';
 import CreatableSelect from 'react-select/creatable';
 import { ResponsiveProp } from '../../types';
-import { generateResponsiveClasses, Z_INDEX_VALUES } from '../../lib';
+import { generateResponsiveClasses } from '../../lib';
 import { Box } from '../Box/Box';
 import { Icon } from '../Icon/Icon';
 import { FormLabel } from '../FormLabel/FormLabel';
@@ -316,7 +316,7 @@ export function SelectInput(props: SelectInputProps): React.ReactElement {
         styles={{
           menuPortal: (base) => ({
             ...base,
-            zIndex: Number(Z_INDEX_VALUES.popover),
+            zIndex: 'var(--size-z-index-popover)',
           }),
         }}
         value={value}

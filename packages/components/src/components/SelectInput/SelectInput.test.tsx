@@ -30,6 +30,27 @@ function getByTextWithMarkup(
 }
 
 describe('SelectInput', () => {
+  it('stacks a portaled menu at the popover level', () => {
+    render(
+      <SelectInput
+        id="testId"
+        label="portal test"
+        options={selectOptions}
+        value={null}
+        onChange={() => {}}
+        menuPortalTarget={document.body}
+      />
+    );
+
+    selectEvent.openMenu(screen.getByLabelText('portal test'));
+
+    const portal = document.querySelector('.react-select__menu-portal');
+    expect(portal).not.toBeNull();
+    expect(getComputedStyle(portal as Element).zIndex).toBe(
+      'var(--size-z-index-popover)'
+    );
+  });
+
   describe('Callback Handling', () => {
     it('it fires onChange callback on change', async () => {
       const mockedHandleChange = jest.fn();
