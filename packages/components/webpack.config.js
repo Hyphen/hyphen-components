@@ -71,9 +71,11 @@ const processGlobalCss = {
   exclude: /\.module\.scss$/,
 };
 
+// Copy fonts to dist/fonts with stable names. Consumers can preload them by path.
 const processFonts = {
-  test: /\.(woff(2)?|otf|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
-  type: 'asset/inline'
+  test: /\.woff2$/,
+  type: 'asset/resource',
+  generator: { filename: 'fonts/[name][ext]' },
 };
 
 // When previewing or building storybook, global CSS is imported
@@ -126,10 +128,11 @@ module.exports = {
   plugins: [
     // Extract css to its own .css file as opposed to a JS module.
     new MiniCssExtractPlugin({ filename: 'css/[name].css' }),
-    // Clear out the css directory on every build.
+    // Clear out the css and fonts directories on every build.
     new CleanWebpackPlugin({
       cleanOnceBeforeBuildPatterns: [
         'css/**',
+        'fonts/**',
       ],
     }),
     // This removes empty .js files generated for css/scss-only entries. Issue inherent to webpack, more details here:

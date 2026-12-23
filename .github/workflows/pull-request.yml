@@ -75,6 +75,8 @@ jobs:
         run: pnpm build
       - name: Verify CSS module class names
         run: pnpm --filter @hyphen/hyphen-components exec node scripts/verify-css-modules.cjs
+      - name: Verify font files
+        run: pnpm --filter @hyphen/hyphen-components exec node scripts/verify-fonts.cjs
   build-storybook:
     name: Build Storybook
     runs-on: ubuntu-latest
