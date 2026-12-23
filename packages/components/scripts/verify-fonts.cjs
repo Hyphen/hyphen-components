@@ -22,9 +22,10 @@ const referenced = faces.map((face) => {
   return path.basename(url);
 });
 
+// Ignore hidden files such as .DS_Store, but still catch unused font formats.
 assert.deepEqual(
-  readdirSync(fontsDir).sort(),
-  [...referenced].sort(),
+  readdirSync(fontsDir).filter((file) => !file.startsWith('.')).sort(),
+  [...new Set(referenced)].sort(),
   'dist/fonts does not match the files used by fonts.css'
 );
-console.log(`fonts.css: ${referenced.length} font files match dist/fonts`);
+console.log(`fonts.css: ${new Set(referenced).size} font files match dist/fonts`);
