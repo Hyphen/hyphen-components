@@ -4,6 +4,7 @@ import fs from "fs-extra";
 import utilityClass from "./formats/utilityClass/utilityClass.js";
 import createIconComponents from "./utils/createIconComponents/createIconComponents.js";
 import createLogoComponents from "./utils/createLogoComponents/createLogoComponents.js";
+import createTokenModule from "./utils/createTokenModule/createTokenModule.js";
 
 const webPath = `build/css/`;
 const scssPath = `build/scss/`;
@@ -279,3 +280,8 @@ const { default: generateTokenTypes } = await import(
 generateTokenTypes();
 console.log("\n==============================================");
 console.log("\nToken types generated!");
+
+// Token values and option lists without Style Dictionary metadata.
+createTokenModule();
+console.log("\n==============================================");
+console.log("\nToken module generated!");

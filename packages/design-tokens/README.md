@@ -58,6 +58,21 @@ CSS
 --my-own-shadow-variable: 1rem 1rem var(--color-base-black);
 ```
 
+JavaScript and TypeScript
+
+`build/tokens` holds each token's `value`, plus its `darkValue` where it has one. It also exports lists of
+token names, such as `SPACING_OPTIONS` and `BREAKPOINTS`. Bundlers drop the parts you don't use.
+
+```js
+import tokens, { SPACING_OPTIONS } from '@hyphen/hyphen-design-tokens/build/tokens';
+
+tokens.color.background.primary.value;
+tokens.color.background.primary.darkValue;
+```
+
+`build/json/variables.json` has the same tokens at the same paths, along with Style Dictionary's build
+metadata. It is much larger, so avoid importing it into an app. To switch, change only the import path.
+
 ### Using Icons
 
 The library includes custom svg icons from the design system. They are provided in two formats, `svg` or as React components.
@@ -77,19 +92,29 @@ USING RAW SVGs
 
 USING REACT COMPONENTS
 
-```react
-import UserIcon from '@hyphen/hyphen-design-tokens/build/assets/icons/react/Add'; <-- Single Icon Import
+Import single icons by name. Bundlers include only the icons you import. Each name is the icon's
+PascalCase file name followed by `Icon`.
 
-// or
-import icons from '@hyphen/hyphen-design-tokens/build/assets/icons/react; <-- Icon map
+```jsx
+import { UserIcon } from '@hyphen/hyphen-design-tokens/build/assets/icons/react';
 
-const MyUserIcon = icons['user']; <-- Use icon name to.
+<UserIcon {...props} />;
+```
 
-<MyUserIcon {...props} />
+When the icon name is only known at runtime, use the icon map. It includes every icon.
 
+```jsx
+import icons from '@hyphen/hyphen-design-tokens/build/assets/icons/react';
 
-// All icon names are documented in the IconName union type.
-import { IconName } from '@hyphen/hyphen-design-tokens/build/types';
+const MyIcon = icons['user'];
+
+<MyIcon {...props} />;
+```
+
+All icon names are documented in the `IconName` union type.
+
+```ts
+import type { IconName } from '@hyphen/hyphen-design-tokens/build/types';
 ```
 
 ## Available Tokens
@@ -136,7 +161,7 @@ The build process handles the following:
 - mapping any svg icons in the `assets/icons` folder into the appropriate build directory
 - updating the `IconName` type based on the file names in the directory.
 - Creating corresponding react components for each svg, and transpiling the resulting JSX with babel.
-- Regenerating the icons index map for use in react applications.
+- Regenerating the icons index map and named exports for use in react applications.
 
 As a developer, to update icons all that needs to be done is add them to the `assets/icons` folder with the name that you want the icon to have. Please follow
 these rules when exporting and adding icons:

@@ -9,16 +9,12 @@ const config: StorybookConfig = {
 
   // @hyphen/hyphen-design-tokens is a workspace package, so Vite resolves it
   // outside node_modules and skips the CommonJS interop it applied when the
-  // package came from the registry. Its build/assets output is CJS, so opt it
+  // package came from the registry. Its logo components are CJS, so opt them
   // back in for the dev server. Rolldown handles CJS in static builds.
   viteFinal: async (viteConfig) =>
     mergeConfig(viteConfig, {
       optimizeDeps: {
-        include: [
-          '@hyphen/hyphen-design-tokens/build/assets/icons',
-          '@hyphen/hyphen-design-tokens/build/assets/icons/react',
-          '@hyphen/hyphen-design-tokens/build/assets/images/react',
-        ],
+        include: ['@hyphen/hyphen-design-tokens/build/assets/images/react'],
       },
     }),
 
