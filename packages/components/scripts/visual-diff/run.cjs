@@ -7,12 +7,12 @@
  * and a Markdown summary are written to <output>, which must not exist yet.
  */
 const fs = require('fs');
-const http = require('http');
 const os = require('os');
 const path = require('path');
 const { chromium } = require('playwright');
 const { comparePngs, pairStories, hasFailed } = require('./compare.cjs');
 const { renderMarkdown, renderHtml } = require('./report.cjs');
+const { serve } = require('./serve.cjs');
 
 const VARIANTS = [
   { name: 'light', width: 1200, height: 800, theme: 'light' },
@@ -21,41 +21,6 @@ const VARIANTS = [
 ];
 const STORY_TIMEOUT = 15000;
 const WORKERS = Math.min(os.availableParallelism(), 6);
-const CONTENT_TYPES = {
-  '.html': 'text/html',
-  '.js': 'text/javascript',
-  '.css': 'text/css',
-  '.json': 'application/json',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.woff2': 'font/woff2',
-};
-
-function serve(root) {
-  const server = http.createServer((request, response) => {
-    const { pathname } = new URL(request.url, 'http://localhost');
-    fs.readFile(
-      path.join(root, decodeURIComponent(pathname)),
-      (error, body) => {
-        if (error) {
-          response.writeHead(404).end();
-          return;
-        }
-        response
-          .writeHead(200, {
-            'content-type':
-              CONTENT_TYPES[path.extname(pathname)] ??
-              'application/octet-stream',
-            'cache-control': 'max-age=3600',
-          })
-          .end(body);
-      }
-    );
-  });
-  return new Promise((resolve) => {
-    server.listen(0, '127.0.0.1', () => resolve(server));
-  });
-}
 
 async function screenshot(page, server, id, theme) {
   const { port } = server.address();

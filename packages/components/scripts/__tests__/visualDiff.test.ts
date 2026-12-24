@@ -1,4 +1,8 @@
 /** @jest-environment node */
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+
 const { PNG } = require('pngjs');
 const {
   comparePngs,
@@ -6,6 +10,7 @@ const {
   pairStories,
 } = require('../visual-diff/compare.cjs');
 const { renderHtml, renderMarkdown } = require('../visual-diff/report.cjs');
+const { serve } = require('../visual-diff/serve.cjs');
 
 type Rgb = [number, number, number];
 
@@ -46,6 +51,7 @@ describe('comparePngs', () => {
     ]);
   });
 
+  // White is also what a missing area would look like, so it must not be ignored.
   it('counts the extra area when the size changes', () => {
     const { changedPixels, diff } = comparePngs(
       createPng(2, 2),
@@ -129,5 +135,31 @@ describe('reports', () => {
     }
     expect(html).toContain('&lt;script&gt;');
     expect(html).not.toContain('<script>');
+  });
+});
+
+describe('serve', () => {
+  it('serves files inside the folder and nothing outside it', async () => {
+    const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'visual-diff-'));
+    const root = path.join(parent, 'root');
+    fs.mkdirSync(root);
+    fs.writeFileSync(path.join(root, 'index.json'), '{}');
+    fs.writeFileSync(path.join(parent, 'secret.txt'), 'secret');
+    const server = await serve(root);
+    const url = `http://127.0.0.1:${server.address().port}`;
+
+    try {
+      const inside = await fetch(`${url}/index.json`);
+      expect(inside.status).toBe(200);
+      expect(inside.headers.get('content-type')).toBe('application/json');
+      expect(await inside.text()).toBe('{}');
+
+      const outside = await fetch(`${url}/..%2fsecret.txt`);
+      expect(outside.status).toBe(404);
+    } finally {
+      server.closeAllConnections();
+      server.close();
+      fs.rmSync(parent, { recursive: true });
+    }
   });
 });
