@@ -58,8 +58,9 @@ open `index.html` to see before, after and diff images side by side.
 
 - **Not intended:** fix it and push again.
 - **Intended:** add the `visual-change-approved` label to the pull request. The
-  check reruns and passes. Approval covers only the current commit, so after
-  another push with visual changes, remove the label and add it again.
+  check reruns and passes. Approval covers only that run, so after another push
+  or a change to the pull request's other labels, remove the label and add it
+  again.
 
 A story that fails to render always fails the check, even with the label.
 

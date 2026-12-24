@@ -20,9 +20,32 @@ const VARIANTS = [
   { name: 'mobile', width: 375, height: 812, theme: 'light' },
 ];
 const STORY_TIMEOUT = 15000;
+// Long enough for stories that load data on a one second timer.
+const SETTLE_TIME = 2000;
 const WORKERS = Math.min(os.availableParallelism(), 6);
 
-async function screenshot(page, server, id, theme) {
+/** Runs in the page before any story code, so screenshots are repeatable. */
+function stabilizePage() {
+  // The outer size depends on browser chrome and window limits, not the viewport.
+  Object.defineProperty(window, 'outerWidth', { get: () => window.innerWidth });
+  Object.defineProperty(window, 'outerHeight', {
+    get: () => window.innerHeight,
+  });
+  // Jump to the end of every animation and transition.
+  document.addEventListener('DOMContentLoaded', () => {
+    const style = document.createElement('style');
+    style.textContent = `*, *::before, *::after {
+      animation-delay: 0s !important;
+      animation-duration: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-delay: 0s !important;
+      transition-duration: 0s !important;
+    }`;
+    document.head.append(style);
+  });
+}
+
+async function screenshot(page, server, { id, theme, settleTime }) {
   const { port } = server.address();
   await page.goto(
     `http://127.0.0.1:${port}/iframe.html?viewMode=story&id=${id}&globals=theme:${theme}`,
@@ -50,6 +73,7 @@ async function screenshot(page, server, id, theme) {
       requestAnimationFrame(() => requestAnimationFrame(resolve));
     });
   });
+  if (settleTime > 0) await page.waitForTimeout(settleTime);
   return page.screenshot({
     animations: 'disabled',
     caret: 'hide',
@@ -76,11 +100,17 @@ async function main() {
   }
 
   fs.mkdirSync(outputDir);
+  // New stories have no baseline, but still have to render without errors.
   const queue = VARIANTS.flatMap((variant) =>
-    stories.shared.map((id) => ({ id, variant, name: `${id}.${variant.name}` }))
+    [...stories.shared, ...stories.added].map((id) => ({
+      id,
+      variant,
+      name: `${id}.${variant.name}`,
+      isNew: stories.added.includes(id),
+    }))
   );
   const result = {
-    compared: queue.length,
+    compared: stories.shared.length * VARIANTS.length,
     changed: [],
     errors: [],
     added: stories.added,
@@ -103,12 +133,7 @@ async function main() {
 
   async function worker() {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
-    // Chrome's minimum window width makes outerWidth unreliable on mobile sizes.
-    await context.addInitScript(() => {
-      Object.defineProperty(window, 'outerWidth', {
-        get: () => window.innerWidth,
-      });
-    });
+    await context.addInitScript(stabilizePage);
     const openPage = async () => {
       const page = await context.newPage();
       await page.clock.setFixedTime(new Date('2026-01-15T12:00:00Z'));
@@ -117,12 +142,16 @@ async function main() {
     const beforePage = await openPage();
     const afterPage = await openPage();
 
-    async function capture({ id, variant }) {
+    async function capture({ id, variant, isNew }, settleTime = 0) {
       const { width, height, theme } = variant;
       const take = async (page, server) => {
         await page.setViewportSize({ width, height });
-        return screenshot(page, server, id, theme);
+        return screenshot(page, server, { id, theme, settleTime });
       };
+      if (isNew) {
+        await take(afterPage, after);
+        return { changedPixels: 0 };
+      }
       const [beforeShot, afterShot] = await Promise.allSettled([
         take(beforePage, before),
         take(afterPage, after),
@@ -137,10 +166,11 @@ async function main() {
     for (let item = queue.shift(); item; item = queue.shift()) {
       const { name } = item;
       try {
-        // Retry once, so only differences that repeat are reported.
+        // Retry once, giving timers a chance to finish, so only differences that
+        // repeat are reported.
         let comparison = await capture(item).catch(() => null);
         if (comparison?.changedPixels !== 0) {
-          comparison = await capture(item);
+          comparison = await capture(item, SETTLE_TIME);
         }
         if (comparison.noBaseline) {
           result.added.push(name);

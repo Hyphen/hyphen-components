@@ -19,11 +19,11 @@ jobs:
   visual-diff:
     name: Visual Diff
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
-      # The label approves the changes in the current commit. A new push needs a
-      # new approval, so the label is ignored until it is removed and re-added.
-      APPROVED: ${{ github.event.action != 'synchronize' && contains(github.event.pull_request.labels.*.name, 'visual-change-approved') }}
+      # Only adding the label approves the current commit. A label left over from
+      # an earlier commit must not count, whatever triggered this run.
+      APPROVED: ${{ github.event.action == 'labeled' && github.event.label.name == 'visual-change-approved' }}
     steps:
       # GitHub checks out the pull request merged into its base branch, so the
       # first parent is the exact base commit to compare with.
