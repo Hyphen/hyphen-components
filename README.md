@@ -47,6 +47,29 @@ The component workspace uses TypeScript 6.0 and targets ES2020, matching the
 component bundle. Local development uses Node.js 24.11+ on the 24.x line or
 Node.js 26.x. CI uses Node.js 24, matching Hyphen App and the release workflow.
 
+### Visual changes
+
+The **Visual Diff** check screenshots every Storybook story on `main` and on
+your pull request, in light, dark and mobile layouts, and fails if any pixel
+differs. Remote images are blocked so results don't depend on the network.
+
+If it fails, open the run and download the `visual-diff` artifact. Unzip it and
+open `index.html` to see before, after and diff images side by side.
+
+- **Not intended:** fix it and push again.
+- **Intended:** add the `visual-change-approved` label to the pull request. The
+  check reruns and passes. Approval covers only the current commit, so after
+  another push with visual changes, remove the label and add it again.
+
+A story that fails to render always fails the check, even with the label.
+
+To compare two Storybook builds locally, using your installed Chrome:
+
+```sh
+node packages/components/scripts/visual-diff/run.cjs \
+  <before>/storybook-static <after>/storybook-static <new-output-folder>
+```
+
 ### Dependency release policy
 
 pnpm will not resolve dependency versions published within the previous seven
