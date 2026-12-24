@@ -6,5 +6,5 @@ export default create({
   brandTitle: 'Hyphen Design System',
   brandUrl: '/',
   brandImage: '/images/logo.png',
-  fontBase: "'Geist', 'Source Sans', 'Helvetica Neue', Helvetica, 'Arial Black', Arial, sans-serif;",
+  fontBase: "'Geist', 'Source Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
 });
