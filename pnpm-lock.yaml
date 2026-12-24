@@ -231,6 +231,9 @@ importers:
       playwright:
         specifier: ^1.60.0
         version: 1.62.0
+      pngjs:
+        specifier: ^7.0.0
+        version: 7.0.0
       postcss:
         specifier: ^8.5.23
         version: 8.5.25
