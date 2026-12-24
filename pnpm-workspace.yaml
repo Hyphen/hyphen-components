@@ -10,6 +10,16 @@ overrides:
   'brace-expansion@>=5.0.0 <5.0.12': 5.0.12
   # Patch Jest's NYC config loader dependency for GHSA-2883-xcg3-v3hh.
   '@istanbuljs/load-nyc-config@1.1.0>js-yaml': 3.15.2
+  # Patched majors for build and test tools whose parents still request older
+  # ranges. Remove each one once its parent accepts the patched version.
+  # svgo (cssnano) > css-select > domutils, css-what.
+  'css-select@>=5.0.0 <7.0.0': 7.0.0
+  'css-what@>=6.0.0 <8.1.0': 8.1.0
+  # jsdom (jest-environment-jsdom).
+  'parse5@>=7.0.0 <8.1.1': 8.1.1
+  # Jest, Style Dictionary, Storybook and ESLint.
+  'glob@>=9.0.0 <14.0.6': 14.0.9
+  'minimatch@>=9.0.0 <11.0.8': 11.0.13
 
 # Quarantine newly published dependency versions for 7 days. Keep lockfile
 # verification enabled so this policy also applies to frozen CI installs.
