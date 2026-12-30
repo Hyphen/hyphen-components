@@ -178,7 +178,7 @@ describe('Modal', () => {
         </Modal>
       );
 
-      expect(getByLabelText('testMaxWidth').parentElement).toHaveStyle(
+      expect(getByLabelText('testMaxWidth')).toHaveStyle(
         'max-width: 500px'
       );
     });
@@ -195,7 +195,7 @@ describe('Modal', () => {
         </Modal>
       );
 
-      expect(getByLabelText('testStyle').parentElement).toHaveStyle(
+      expect(getByLabelText('testStyle')).toHaveStyle(
         'background-color: #cacaca'
       );
     });
@@ -239,40 +239,57 @@ describe('Modal', () => {
         </Modal>
       );
 
-      expect(screen.getByLabelText('testBackground')).toHaveClass(
+      expect(screen.getByRole('dialog').firstElementChild).toHaveClass(
         'background-color-secondary'
       );
     });
   });
 
   describe('Accessibility', () => {
-    test('applies aria-label attribute', () => {
+    test('names the dialog with ariaLabel', () => {
       render(
         <Modal isOpen onDismiss={() => {}} ariaLabel="Accessible Modal">
           content
         </Modal>
       );
 
-      expect(screen.getByLabelText('Accessible Modal')).toBeInTheDocument();
+      expect(
+        screen.getByRole('dialog', { name: 'Accessible Modal' })
+      ).toBeInTheDocument();
     });
 
-    test('applies aria-labelledby attribute', () => {
-      const { getByLabelText } = render(
+    test('names the dialog with the ariaLabelledBy element', () => {
+      render(
         <Modal
           isOpen
           onDismiss={() => {}}
           ariaLabelledBy="modalTitle"
-          ariaLabel="testAriaLabelledBy"
+          ariaLabel="Fallback label"
         >
-          <h1 id="modalTitle">Modal Title</h1>
-          test modal
+          <Modal.Header id="modalTitle" title="Modal Title" />
         </Modal>
       );
 
-      expect(getByLabelText('testAriaLabelledBy')).toHaveAttribute(
-        'aria-labelledby',
-        'modalTitle'
+      expect(
+        screen.getByRole('dialog', { name: 'Modal Title' })
+      ).toBeInTheDocument();
+    });
+
+    test('keeps the react-modal contentLabel and aria props', () => {
+      render(
+        <Modal
+          isOpen
+          onDismiss={() => {}}
+          contentLabel="Content label"
+          aria={{ describedby: 'modalDescription' }}
+        >
+          <p id="modalDescription">Modal description</p>
+        </Modal>
       );
+
+      expect(
+        screen.getByRole('dialog', { name: 'Content label' })
+      ).toHaveAccessibleDescription('Modal description');
     });
 
     test('Modal.Header sets the id for aria-labelledby', () => {

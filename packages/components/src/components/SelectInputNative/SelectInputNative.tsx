@@ -1,6 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 import { generateResponsiveClasses } from '../../lib/generateResponsiveClasses';
+import { getErrorMessageId } from '../../lib/getErrorMessageId';
 import { ResponsiveProp } from '../../types';
 import { Box, BoxOwnProps, BoxProps, boxPropsKeys } from '../Box/Box';
 import { FormControl, FormControlProps } from '../FormControl/FormControl';
@@ -139,6 +140,12 @@ export const SelectInputNative: React.FC<SelectInputNativeProps> = ({
     ...options,
   ];
 
+  const describedBy = classNames(
+    inputProps['aria-describedby'],
+    selectProps['aria-describedby'],
+    getErrorMessageId(id, error)
+  );
+
   const responsiveClasses = generateResponsiveClasses('size', size);
 
   const selectWrapperClasses = classNames(
@@ -168,6 +175,12 @@ export const SelectInputNative: React.FC<SelectInputNativeProps> = ({
           as="select"
           {...inputProps}
           {...selectProps}
+          aria-describedby={describedBy || undefined}
+          aria-invalid={
+            error
+              ? true
+              : (selectProps['aria-invalid'] ?? inputProps['aria-invalid'])
+          }
           aria-label={label}
           aria-labelledby={label && !hideLabel ? `${id}Label` : undefined}
           aria-required={selectIsRequired}

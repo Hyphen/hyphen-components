@@ -107,6 +107,8 @@ export const ModalBaseComponent = forwardRef<
       onDismiss,
       overflow = 'auto',
       style,
+      aria,
+      contentLabel,
       ...restProps
     },
     ref
@@ -151,6 +153,11 @@ export const ModalBaseComponent = forwardRef<
             <ReactModal
               {...restProps}
               isOpen={isOpen}
+              contentLabel={ariaLabel ?? contentLabel}
+              aria={{
+                ...aria,
+                labelledby: ariaLabelledBy ?? aria?.labelledby,
+              }}
               overlayClassName={overlayClassnames}
               className={contentClassnames}
               onRequestClose={onDismiss}
@@ -159,8 +166,6 @@ export const ModalBaseComponent = forwardRef<
               style={{ content: { ...maxWidthCss.styles, ...style } }}
             >
               <Box
-                aria-label={ariaLabel}
-                aria-labelledby={ariaLabelledBy}
                 background={background}
                 flex="auto"
                 className={styles['modal-layout']}

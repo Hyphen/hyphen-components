@@ -6,6 +6,7 @@ import { InputValidationMessage } from '../InputValidationMessage/InputValidatio
 import { ResponsiveProp } from '../../types';
 import classNames from 'classnames';
 import { generateResponsiveClasses } from '../../lib/generateResponsiveClasses';
+import { getErrorMessageId } from '../../lib/getErrorMessageId';
 import styles from './Switch.module.scss';
 
 export type SwitchSize = 'sm' | 'md' | 'lg';
@@ -98,6 +99,8 @@ export const Switch: FC<SwitchProps> = ({
     if (onFocus) onFocus(event);
   };
 
+  const errorMessageId = getErrorMessageId(id, error);
+
   const wrapperClasses = classNames(
     'hyphen-components__variables__form-control',
     { [styles.disabled]: isDisabled }
@@ -117,6 +120,7 @@ export const Switch: FC<SwitchProps> = ({
   const inputProps = {
     'aria-required': isRequired,
     'aria-invalid': !!error,
+    'aria-describedby': errorMessageId,
     'aria-label': label,
     'aria-labelledby': label && !hideLabel ? `${id}Label` : undefined,
     id,
@@ -178,7 +182,9 @@ export const Switch: FC<SwitchProps> = ({
         </FormLabel>
       </Box>
       {error && error !== true && (
-        <InputValidationMessage>{error}</InputValidationMessage>
+        <InputValidationMessage id={errorMessageId}>
+          {error}
+        </InputValidationMessage>
       )}
     </Box>
   );

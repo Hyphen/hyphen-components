@@ -7,11 +7,33 @@ import {
   useSidebar,
 } from './Sidebar';
 
+let mockIsMobile = false;
+
 jest.mock('../../hooks/useIsMobile/useIsMobile', () => ({
-  useIsMobile: () => false,
+  useIsMobile: () => mockIsMobile,
 }));
 
 describe('Sidebar', () => {
+  afterEach(() => {
+    mockIsMobile = false;
+  });
+
+  test('names the mobile drawer', () => {
+    mockIsMobile = true;
+    render(
+      <SidebarProvider>
+        <Sidebar>
+          <div>Content</div>
+        </Sidebar>
+        <SidebarTrigger side="left" />
+      </SidebarProvider>
+    );
+
+    fireEvent.click(screen.getByLabelText('Toggle left sidebar'));
+
+    expect(screen.getByRole('dialog', { name: 'Sidebar' })).toBeInTheDocument();
+  });
+
   test('toggles open state with trigger', () => {
     render(
       <SidebarProvider>

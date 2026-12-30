@@ -2,6 +2,7 @@ import React, { ReactNode } from 'react';
 import { Box, BoxProps } from '../Box/Box';
 import { FormLabel } from '../FormLabel/FormLabel';
 import { InputValidationMessage } from '../InputValidationMessage/InputValidationMessage';
+import { getErrorMessageId } from '../../lib/getErrorMessageId';
 
 export interface FormControlProps extends BoxProps {
   /**
@@ -15,6 +16,7 @@ export interface FormControlProps extends BoxProps {
   /**
    * Mark the input field as invalid and display a validation message.
    * Pass a string or node to render a validation message below the input.
+   * The message's id is `${id}Error`, for the input's `aria-describedby`.
    */
   error?: ReactNode;
   /**
@@ -70,7 +72,9 @@ export const FormControl = React.forwardRef<HTMLDivElement, FormControlProps>(
         {label && !hideLabel && <FormLabel {...labelProps}>{label}</FormLabel>}
         {children}
         {error && error !== true && (
-          <InputValidationMessage>{error}</InputValidationMessage>
+          <InputValidationMessage id={getErrorMessageId(id, error)}>
+            {error}
+          </InputValidationMessage>
         )}
       </Box>
     );

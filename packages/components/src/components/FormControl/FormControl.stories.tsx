@@ -48,7 +48,12 @@ export const WithError: Story = {
   },
   render: (args) => (
     <FormControl {...args}>
-      <input id={args.id} type="password" />
+      <input
+        id={args.id}
+        type="password"
+        aria-invalid
+        aria-describedby={`${args.id}Error`}
+      />
     </FormControl>
   ),
   play: async ({ canvas }) => {

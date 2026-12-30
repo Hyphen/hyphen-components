@@ -2,6 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import { cssShorthandToClasses } from '../../lib/cssShorthandToClasses';
 import { InputValidationMessage } from '../InputValidationMessage/InputValidationMessage';
+import { getErrorMessageId } from '../../lib/getErrorMessageId';
 import { FormLabel } from '../FormLabel/FormLabel';
 import { Box, BoxProps } from '../Box/Box';
 import { Checkbox, CheckboxSize, CheckboxProps } from './components/Checkbox';
@@ -136,7 +137,10 @@ export const CheckboxInput: React.FC<CheckboxInputProps> = ({
     if (onFocus) onFocus(event);
   };
 
+  const errorMessageId = getErrorMessageId(id, error);
+
   const checkboxProps = {
+    describedby: errorMessageId,
     id,
     isChecked: !!isChecked,
     isDisabled,
@@ -174,7 +178,9 @@ export const CheckboxInput: React.FC<CheckboxInputProps> = ({
         {label && !hideLabel && <FormLabel {...labelProps}>{label}</FormLabel>}
       </Box>
       {error && error !== true && (
-        <InputValidationMessage>{error}</InputValidationMessage>
+        <InputValidationMessage id={errorMessageId}>
+          {error}
+        </InputValidationMessage>
       )}
     </Box>
   );

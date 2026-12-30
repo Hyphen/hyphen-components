@@ -37,6 +37,10 @@ export interface CheckboxProps
    */
   error?: React.ReactNode;
   /**
+   * id of the element that describes the Checkbox, such as its error message
+   */
+  describedby?: string;
+  /**
    * id of the element that labels the Checkbox
    */
   labelledby?: string;
@@ -83,6 +87,7 @@ export const Checkbox = React.forwardRef<HTMLDivElement, CheckboxProps>(
   (
     {
       className = '',
+      describedby,
       display = 'inline',
       id,
       isChecked,
@@ -125,6 +130,7 @@ export const Checkbox = React.forwardRef<HTMLDivElement, CheckboxProps>(
 
     const inputProps = {
       'aria-invalid': !!error,
+      'aria-describedby': describedby,
       'aria-label': label,
       'aria-labelledby': labelledby,
       'aria-required': isRequired,

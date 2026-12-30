@@ -460,6 +460,7 @@ const Sidebar = React.forwardRef<
         <SidebarSideContext.Provider value={side}>
           <SidebarResizeContext.Provider value={resize}>
             <Drawer
+              ariaLabel="Sidebar"
               isOpen={openMobile}
               onDismiss={() => setOpenMobile(false)}
               placement={side}

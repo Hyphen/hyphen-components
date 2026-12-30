@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import Select, {
   components,
   ClearIndicatorProps,
+  InputProps,
   GroupBase,
   OptionsOrGroups,
   OnChangeValue,
@@ -14,6 +15,7 @@ import AsyncSelect from 'react-select/async';
 import CreatableSelect from 'react-select/creatable';
 import { ResponsiveProp } from '../../types';
 import { generateResponsiveClasses } from '../../lib';
+import { getErrorMessageId } from '../../lib/getErrorMessageId';
 import { Box } from '../Box/Box';
 import { Icon } from '../Icon/Icon';
 import { FormLabel } from '../FormLabel/FormLabel';
@@ -26,6 +28,22 @@ type SelectOption = {
   [key: string]: unknown;
 };
 type SelectGroupOptions = GroupBase<SelectOption>;
+
+// react-select sets its own aria-describedby on the input, so add the error
+// message here. Keep this outside SelectInput: a new component on each render
+// would remount the input and lose focus.
+const Input = (props: InputProps<SelectOption, boolean, SelectGroupOptions>) => (
+  <components.Input
+    {...props}
+    aria-describedby={
+      classNames(
+        props['aria-describedby'],
+        props.selectProps['aria-errormessage']
+      ) || undefined
+    }
+  />
+);
+
 export type SelectInputOptions = OptionsOrGroups<
   SelectOption,
   SelectGroupOptions
@@ -243,6 +261,7 @@ export function SelectInput(props: SelectInputProps): React.ReactElement {
     if (onBlur) onBlur(e);
   };
 
+  const errorMessageId = getErrorMessageId(id, error);
   const responsiveClasses = generateResponsiveClasses('size', size);
 
   const wrapperClasses = classNames(
@@ -299,7 +318,9 @@ export function SelectInput(props: SelectInputProps): React.ReactElement {
         {...selectOptions}
         inputId={id}
         aria-label={label}
-        components={{ ClearIndicator }}
+        components={{ ClearIndicator, Input }}
+        {...(error && { 'aria-invalid': true })}
+        {...(errorMessageId && { 'aria-errormessage': errorMessageId })}
         aria-labelledby={label && !hideLabel ? `${id}Label` : undefined}
         className={inputClasses}
         classNamePrefix="react-select"
@@ -322,7 +343,9 @@ export function SelectInput(props: SelectInputProps): React.ReactElement {
         value={value}
       />
       {error && typeof error !== 'boolean' && (
-        <InputValidationMessage>{error}</InputValidationMessage>
+        <InputValidationMessage id={errorMessageId}>
+          {error}
+        </InputValidationMessage>
       )}
     </Box>
   );

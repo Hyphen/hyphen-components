@@ -1,9 +1,11 @@
 import React, { createContext, useContext, forwardRef, ReactNode } from 'react';
+import { useId } from '@radix-ui/react-id';
 import * as ToggleGroupPrimitive from '@radix-ui/react-toggle-group';
 import styles from './ToggleGroup.module.scss';
 
 import classNames from 'classnames';
 import { InputValidationMessage } from '../InputValidationMessage/InputValidationMessage';
+import { getErrorMessageId } from '../../lib/getErrorMessageId';
 import { BaseSpacing, ResponsiveProp } from '../../types';
 import { cssShorthandToClasses } from '../../lib';
 
@@ -31,27 +33,46 @@ const ToggleGroup = forwardRef<
   ToggleGroupProps
 >(
   (
-    { className, variant = 'default', children, gap = 'xs', error, ...props },
+    {
+      className,
+      variant = 'default',
+      children,
+      gap = 'xs',
+      error,
+      'aria-describedby': describedBy,
+      ...props
+    },
     ref
-  ) => (
-    <div>
-      <ToggleGroupPrimitive.Root
-        ref={ref}
-        className={classNames(
-          'display-flex align-items-center justify-content-start',
-          className,
-          cssShorthandToClasses('g', gap)
-        )}
-        {...props}
-      >
-        <ToggleGroupContext.Provider value={{ variant }}>
-          {children}
-        </ToggleGroupContext.Provider>
-      </ToggleGroupPrimitive.Root>
+  ) => {
+    const errorMessageId = getErrorMessageId(useId(), error);
 
-      {error && <InputValidationMessage>{error}</InputValidationMessage>}
-    </div>
-  )
+    return (
+      <div>
+        <ToggleGroupPrimitive.Root
+          ref={ref}
+          className={classNames(
+            'display-flex align-items-center justify-content-start',
+            className,
+            cssShorthandToClasses('g', gap)
+          )}
+          aria-describedby={
+            classNames(describedBy, errorMessageId) || undefined
+          }
+          {...props}
+        >
+          <ToggleGroupContext.Provider value={{ variant }}>
+            {children}
+          </ToggleGroupContext.Provider>
+        </ToggleGroupPrimitive.Root>
+
+        {error && (
+          <InputValidationMessage id={errorMessageId}>
+            {error}
+          </InputValidationMessage>
+        )}
+      </div>
+    );
+  }
 );
 
 ToggleGroup.displayName = 'ToggleGroup';
