@@ -10,6 +10,7 @@ import React, {
 import classNames from 'classnames';
 import { ResponsiveProp } from '../../types';
 import { generateResponsiveClasses } from '../../lib/generateResponsiveClasses';
+import { getErrorMessageId } from '../../lib/getErrorMessageId';
 
 import { Box, BoxProps } from '../Box/Box';
 import { HelpText } from '../HelpText/HelpText';
@@ -135,6 +136,7 @@ export const SelectInputInset: ForwardRefExoticComponent<SelectInputInsetProps> 
       const placeholderOption = { value: '', label: placeholder };
       const optionsWithPlaceholder = [{ ...placeholderOption }, ...options];
 
+      const errorMessageId = getErrorMessageId(id, error);
       const responsiveClasses = generateResponsiveClasses('size', size);
 
       const inputWrapperClasses = classNames(
@@ -175,6 +177,9 @@ export const SelectInputInset: ForwardRefExoticComponent<SelectInputInsetProps> 
         ...inputProps, // These are spread first so that we don't have top level props overwritten by the user.
         'aria-required': isRequired,
         'aria-invalid': !!error,
+        'aria-describedby':
+          classNames(inputProps['aria-describedby'], errorMessageId) ||
+          undefined,
         'aria-label': label,
         'aria-labelledby': label ? `${id}Label` : undefined,
         autoComplete: getAutoCompleteValue(autoComplete),
@@ -226,7 +231,9 @@ export const SelectInputInset: ForwardRefExoticComponent<SelectInputInsetProps> 
           </Box>
           {helpText && <HelpText>{helpText}</HelpText>}
           {error && error !== true && (
-            <InputValidationMessage>{error}</InputValidationMessage>
+            <InputValidationMessage id={errorMessageId}>
+              {error}
+            </InputValidationMessage>
           )}
         </div>
       );

@@ -16,6 +16,7 @@ import { ResponsiveProp } from '../../types';
 import classNames from 'classnames';
 
 import { generateResponsiveClasses } from '../../lib/generateResponsiveClasses';
+import { getErrorMessageId } from '../../lib/getErrorMessageId';
 import { getAutoCompleteValue } from '../../lib/getAutoCompleteValue';
 import styles from './TextInput.module.scss';
 
@@ -160,6 +161,7 @@ export const TextInput: ForwardRefExoticComponent<TextInputProps> = forwardRef<
     },
     ref
   ) => {
+    const errorMessageId = getErrorMessageId(id, error);
     const responsiveClasses = generateResponsiveClasses('size', size);
 
     const inputWrapperClasses = classNames(
@@ -200,6 +202,9 @@ export const TextInput: ForwardRefExoticComponent<TextInputProps> = forwardRef<
       ...inputProps, // These are spread first so that we don't have top level props overwritten by the user.
       'aria-required': isRequired,
       'aria-invalid': !!error,
+      'aria-describedby':
+        classNames(inputProps['aria-describedby'], errorMessageId) ||
+        undefined,
       'aria-label': label,
       'aria-labelledby': label && !hideLabel ? `${id}Label` : undefined,
       autoComplete: getAutoCompleteValue(autoComplete),

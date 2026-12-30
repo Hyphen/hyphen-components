@@ -6,6 +6,7 @@ import { FormLabel } from '../FormLabel/FormLabel';
 import { InputValidationMessage } from '../InputValidationMessage/InputValidationMessage';
 import { getAutoCompleteValue } from '../../lib/getAutoCompleteValue';
 import { generateResponsiveClasses } from '../../lib/generateResponsiveClasses';
+import { getErrorMessageId } from '../../lib/getErrorMessageId';
 import styles from './TextareaInput.module.scss';
 
 export type TextareaInputSize = 'sm' | 'md' | 'lg';
@@ -125,6 +126,7 @@ export const TextareaInput: FC<TextareaInputProps> = ({
   size = 'md',
   ...restProps
 }) => {
+  const errorMessageId = getErrorMessageId(id, error);
   const responsiveClasses = generateResponsiveClasses('size', size);
 
   const inputWrapperClasses = classNames(
@@ -140,6 +142,7 @@ export const TextareaInput: FC<TextareaInputProps> = ({
   const inputProps = {
     'aria-required': isRequired,
     'aria-invalid': !!error,
+    'aria-describedby': errorMessageId,
     'aria-label': label,
     'aria-labelledby': label && !hideLabel ? `${id}Label` : undefined,
     autoComplete: getAutoCompleteValue(autoComplete),
@@ -174,7 +177,9 @@ export const TextareaInput: FC<TextareaInputProps> = ({
         <Box as="textarea" {...inputProps} />
       </Box>
       {error && error !== true && (
-        <InputValidationMessage>{error}</InputValidationMessage>
+        <InputValidationMessage id={errorMessageId}>
+          {error}
+        </InputValidationMessage>
       )}
     </Box>
   );

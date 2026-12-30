@@ -6,8 +6,10 @@ import React, {
   ReactNode,
 } from 'react';
 import classNames from 'classnames';
+import { useId } from '@radix-ui/react-id';
 import { Box } from '../Box/Box';
 import { InputValidationMessage } from '../InputValidationMessage/InputValidationMessage';
+import { getErrorMessageId } from '../../lib/getErrorMessageId';
 import { RadioInput, RadioInputProps } from './RadioInput/RadioInput';
 import styles from './RadioGroup.module.scss';
 
@@ -101,6 +103,7 @@ export const RadioGroup: FC<RadioGroupProps> = ({
   value = undefined,
   ...restProps
 }) => {
+  const errorMessageId = getErrorMessageId(useId(), error);
   const groupClasses = classNames(
     'hyphen-components__variables__form-control',
     className,
@@ -114,7 +117,10 @@ export const RadioGroup: FC<RadioGroupProps> = ({
       className={classNames(styles['radio-group'], groupClasses)}
       {...restProps}
     >
-      <fieldset className={styles.fieldset}>
+      <fieldset
+        className={styles.fieldset}
+        aria-describedby={errorMessageId}
+      >
         {(title || description) && (
           <legend className={styles.legend}>
             {title}
@@ -143,7 +149,9 @@ export const RadioGroup: FC<RadioGroupProps> = ({
         </Box>
       </fieldset>
       {error && typeof error !== 'boolean' && (
-        <InputValidationMessage>{error}</InputValidationMessage>
+        <InputValidationMessage id={errorMessageId}>
+          {error}
+        </InputValidationMessage>
       )}
     </div>
   );
