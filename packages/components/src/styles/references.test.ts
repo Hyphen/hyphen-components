@@ -1,9 +1,14 @@
+/**
+ * @jest-environment node
+ */
 import fs from 'fs';
 import path from 'path';
+import { compile } from 'sass';
 
 /**
  * CSS fails silently: an undefined variable or class name just drops the
  * style. These checks read the source so that a typo fails a test instead.
+ * Stylesheets are compiled first, so names built by Sass are checked too.
  */
 const srcDir = path.resolve(__dirname, '..');
 const tokensDir = path.resolve(srcDir, '../../design-tokens/build');
@@ -15,13 +20,24 @@ const readSources = (dir: string): Array<{ file: string; text: string }> =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(dir, entry.name);
     if (entry.isDirectory()) return readSources(file);
-    if (!/\.(scss|css|tsx?)$/.test(file) || /\.(test|stories)\./.test(file)) {
+    if (!/\.(scss|tsx?)$/.test(file) || /\.(test|stories)\./.test(file)) {
       return [];
     }
-    return [{ file, text: fs.readFileSync(file, 'utf8') }];
+    const text = file.endsWith('.scss')
+      ? compile(file, {
+          loadPaths: [path.resolve(srcDir, '../node_modules')],
+          silenceDeprecations: ['import'],
+        }).css
+      : fs.readFileSync(file, 'utf8');
+    return [{ file, text }];
   });
 
 const sources = readSources(srcDir);
+const stylesheets = new Map(
+  sources
+    .filter(({ file }) => file.endsWith('.scss'))
+    .map(({ file, text }) => [file, text])
+);
 const relative = (file: string) => path.relative(srcDir, file);
 
 describe('style references', () => {
@@ -49,13 +65,11 @@ describe('style references', () => {
   });
 
   test('no declaration uses a variable name without var()', () => {
-    const invalid = sources
-      .filter(({ file }) => file.endsWith('.scss'))
-      .flatMap(({ file, text }) =>
-        [...text.matchAll(/^\s*[a-z][\w-]*:\s*--.*$/gm)].map(
-          (match) => `${relative(file)}: ${match[0].trim()}`
-        )
-      );
+    const invalid = [...stylesheets].flatMap(([file, text]) =>
+      [...text.matchAll(/^\s*[a-z][\w-]*:\s*--.*$/gm)].map(
+        (match) => `${relative(file)}: ${match[0].trim()}`
+      )
+    );
 
     expect(invalid).toEqual([]);
   });
@@ -69,12 +83,13 @@ describe('style references', () => {
             /import (\w+) from ['"](\.[^'"]+\.module\.scss)['"]/g
           ),
         ].flatMap(([, name, modulePath]) => {
-          const scss = fs.readFileSync(
-            path.resolve(path.dirname(file), modulePath),
-            'utf8'
+          const css = stylesheets.get(
+            path.resolve(path.dirname(file), modulePath)
           );
           const classes = new Set(
-            [...scss.matchAll(/\.([a-zA-Z][\w-]*)/g)].map((match) => match[1])
+            [...(css ?? '').matchAll(/\.([a-zA-Z][\w-]*)/g)].map(
+              (match) => match[1]
+            )
           );
           const used = [
             ...text.matchAll(

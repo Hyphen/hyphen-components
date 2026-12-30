@@ -16,10 +16,8 @@ import CreatableSelect from 'react-select/creatable';
 import { ResponsiveProp } from '../../types';
 import { generateResponsiveClasses } from '../../lib';
 import { getErrorMessageId } from '../../lib/getErrorMessageId';
-import { Box } from '../Box/Box';
 import { Icon } from '../Icon/Icon';
-import { FormLabel } from '../FormLabel/FormLabel';
-import { InputValidationMessage } from '../InputValidationMessage/InputValidationMessage';
+import { FormControl } from '../FormControl/FormControl';
 import styles from './SelectInput.module.scss';
 
 type SelectOption = {
@@ -32,7 +30,9 @@ type SelectGroupOptions = GroupBase<SelectOption>;
 // react-select sets its own aria-describedby on the input, so add the error
 // message here. Keep this outside SelectInput: a new component on each render
 // would remount the input and lose focus.
-const Input = (props: InputProps<SelectOption, boolean, SelectGroupOptions>) => (
+const Input = (
+  props: InputProps<SelectOption, boolean, SelectGroupOptions>
+) => (
   <components.Input
     {...props}
     aria-describedby={
@@ -57,10 +57,7 @@ export type SimulatedEventPayloadType = {
 };
 
 export type TextInputSize =
-  | 'sm'
-  | 'md'
-  | 'lg'
-  | ResponsiveProp<'sm' | 'md' | 'lg'>;
+  'sm' | 'md' | 'lg' | ResponsiveProp<'sm' | 'md' | 'lg'>;
 
 interface SelectInputOwnProps {
   /**
@@ -276,15 +273,6 @@ export function SelectInput(props: SelectInputProps): React.ReactElement {
 
   const inputClasses = classNames('react-select', { [styles.error]: error });
 
-  const labelProps = {
-    inputId: id,
-    helpText,
-    className: styles['select-input-label'],
-    isDisabled,
-    isFieldRequired: isRequired,
-    requiredIndicator,
-  };
-
   const ClearIndicator = (
     props: ClearIndicatorProps<SelectOption, boolean, SelectGroupOptions>
   ) => (
@@ -311,8 +299,18 @@ export function SelectInput(props: SelectInputProps): React.ReactElement {
     : ({ options } as { options: SelectInputOptions });
 
   return (
-    <Box width="100%" className={wrapperClasses}>
-      {label && !hideLabel && <FormLabel {...labelProps}>{label}</FormLabel>}
+    <FormControl
+      width="100%"
+      className={wrapperClasses}
+      error={error}
+      helpText={helpText}
+      hideLabel={hideLabel}
+      id={id}
+      isDisabled={isDisabled}
+      isRequired={isRequired}
+      label={label}
+      requiredIndicator={requiredIndicator}
+    >
       <Component
         {...restProps}
         {...selectOptions}
@@ -342,11 +340,6 @@ export function SelectInput(props: SelectInputProps): React.ReactElement {
         }}
         value={value}
       />
-      {error && typeof error !== 'boolean' && (
-        <InputValidationMessage id={errorMessageId}>
-          {error}
-        </InputValidationMessage>
-      )}
-    </Box>
+    </FormControl>
   );
 }

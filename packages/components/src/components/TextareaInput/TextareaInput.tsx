@@ -1,13 +1,9 @@
 import React, { FC, ChangeEvent, FocusEvent, ReactNode } from 'react';
-import classNames from 'classnames';
 import { ResponsiveProp } from '../../types';
 import { Box, BoxProps } from '../Box/Box';
-import { FormLabel } from '../FormLabel/FormLabel';
-import { InputValidationMessage } from '../InputValidationMessage/InputValidationMessage';
 import { getAutoCompleteValue } from '../../lib/getAutoCompleteValue';
-import { generateResponsiveClasses } from '../../lib/generateResponsiveClasses';
-import { getErrorMessageId } from '../../lib/getErrorMessageId';
-import styles from './TextareaInput.module.scss';
+import { FieldBox, fieldStyles, getFieldControlProps } from '../Field/Field';
+import { FormControl } from '../FormControl/FormControl';
 
 export type TextareaInputSize = 'sm' | 'md' | 'lg';
 interface TextareaInputOwnProps {
@@ -126,60 +122,51 @@ export const TextareaInput: FC<TextareaInputProps> = ({
   size = 'md',
   ...restProps
 }) => {
-  const errorMessageId = getErrorMessageId(id, error);
-  const responsiveClasses = generateResponsiveClasses('size', size);
-
-  const inputWrapperClasses = classNames(
-    'hyphen-components__variables__form-control',
-    styles['textarea-input-wrapper'],
-    ...responsiveClasses.map((c) => styles[c]),
-    {
-      [styles.error]: error,
-    }
-  );
-
   const inputProps = {
-    'aria-required': isRequired,
-    'aria-invalid': !!error,
-    'aria-describedby': errorMessageId,
-    'aria-label': label,
-    'aria-labelledby': label && !hideLabel ? `${id}Label` : undefined,
+    ...getFieldControlProps({
+      className: fieldStyles[`resize-${resize}`],
+      error,
+      hideLabel,
+      id,
+      isDisabled,
+      isRequired,
+      label,
+    }),
     autoComplete: getAutoCompleteValue(autoComplete),
     autoFocus,
-    className: classNames(styles[`textarea-resize-${resize}`]),
-    disabled: isDisabled,
-    id,
     maxLength,
     name,
     onBlur,
     onChange,
     onFocus,
     placeholder,
-    required: isRequired,
     rows,
     value,
   };
 
-  const labelProps = {
-    inputId: id,
-    helpText,
-    className: styles['textarea-input-label'],
-    isDisabled,
-    isFieldRequired: isRequired,
-    requiredIndicator,
-  };
-
   return (
-    <Box width="100%" className={className} {...restProps}>
-      {label && !hideLabel && <FormLabel {...labelProps}>{label}</FormLabel>}
-      <Box display="block" className={inputWrapperClasses}>
+    <FormControl
+      width="100%"
+      className={className}
+      error={error}
+      helpText={helpText}
+      hideLabel={hideLabel}
+      id={id}
+      isDisabled={isDisabled}
+      isRequired={isRequired}
+      label={label}
+      requiredIndicator={requiredIndicator}
+      {...restProps}
+    >
+      <FieldBox
+        control="textarea"
+        display="block"
+        error={error}
+        isDisabled={isDisabled}
+        size={size}
+      >
         <Box as="textarea" {...inputProps} />
-      </Box>
-      {error && error !== true && (
-        <InputValidationMessage id={errorMessageId}>
-          {error}
-        </InputValidationMessage>
-      )}
-    </Box>
+      </FieldBox>
+    </FormControl>
   );
 };

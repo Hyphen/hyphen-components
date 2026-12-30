@@ -1,11 +1,9 @@
 import React from 'react';
 import classNames from 'classnames';
-import { generateResponsiveClasses } from '../../lib/generateResponsiveClasses';
-import { getErrorMessageId } from '../../lib/getErrorMessageId';
 import { ResponsiveProp } from '../../types';
 import { Box, BoxOwnProps, BoxProps, boxPropsKeys } from '../Box/Box';
 import { FormControl, FormControlProps } from '../FormControl/FormControl';
-import styles from './SelectInputNative.module.scss';
+import { FieldBox, fieldStyles, getFieldControlProps } from '../Field/Field';
 
 export type SelectInputNativeSize = 'sm' | 'md' | 'lg';
 export interface SelectInputNativeOption {
@@ -140,24 +138,6 @@ export const SelectInputNative: React.FC<SelectInputNativeProps> = ({
     ...options,
   ];
 
-  const describedBy = classNames(
-    inputProps['aria-describedby'],
-    selectProps['aria-describedby'],
-    getErrorMessageId(id, error)
-  );
-
-  const responsiveClasses = generateResponsiveClasses('size', size);
-
-  const selectWrapperClasses = classNames(
-    'hyphen-components__variables__form-control',
-    styles['select-input-native-wrapper'],
-    ...responsiveClasses.map((className) => styles[className]),
-    {
-      [styles.disabled]: selectIsDisabled,
-      [styles.error]: error,
-    }
-  );
-
   return (
     <FormControl
       label={label}
@@ -170,28 +150,40 @@ export const SelectInputNative: React.FC<SelectInputNativeProps> = ({
       requiredIndicator={requiredIndicator}
       {...formControlProps}
     >
-      <Box className={selectWrapperClasses}>
+      <FieldBox
+        control="select"
+        error={error}
+        isDisabled={selectIsDisabled}
+        size={size}
+      >
         <Box
           as="select"
           {...inputProps}
           {...selectProps}
-          aria-describedby={describedBy || undefined}
+          {...getFieldControlProps({
+            className: classNames(inputProps.className, {
+              [fieldStyles.placeholder]: !value,
+            }),
+            describedBy: classNames(
+              inputProps['aria-describedby'],
+              selectProps['aria-describedby']
+            ),
+            error,
+            hideLabel,
+            id,
+            isDisabled: selectIsDisabled,
+            isRequired: selectIsRequired,
+            label,
+          })}
           aria-invalid={
             error
               ? true
               : (selectProps['aria-invalid'] ?? inputProps['aria-invalid'])
           }
-          aria-label={label}
-          aria-labelledby={label && !hideLabel ? `${id}Label` : undefined}
-          aria-required={selectIsRequired}
           value={value ?? ''}
           onChange={onChange}
-          color={!value ? 'placeholder' : 'base'}
           autoFocus={autoFocus}
-          disabled={selectIsDisabled}
           name={name}
-          id={id}
-          required={selectIsRequired}
         >
           {optionsWithPlaceholder.map((option) => (
             <Box
@@ -206,7 +198,7 @@ export const SelectInputNative: React.FC<SelectInputNativeProps> = ({
             </Box>
           ))}
         </Box>
-      </Box>
+      </FieldBox>
     </FormControl>
   );
 };

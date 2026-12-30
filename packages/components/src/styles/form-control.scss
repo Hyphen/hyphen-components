@@ -1,0 +1,64 @@
+@use '@hyphen/hyphen-design-tokens/build/scss/variables' as *;
+
+// Helpers shared by the form field styles. This file emits no CSS of its own.
+
+/// A form control variable: the public `--form-control-*` override when an app
+/// sets one, otherwise the library's `--INTERNAL_form-control-*` default.
+@function form-control($name) {
+  @return var(--form-control-#{$name}, var(--INTERNAL_form-control-#{$name}));
+}
+
+/// Sets `--field-*` variables for each `.size-*` class and its responsive
+/// variants. `$sizes` maps a size to its variables, without the prefix.
+///
+/// List every size of a rule in one call. Breakpoints are written in order
+/// within a call, so splitting sizes would let a smaller breakpoint win.
+@mixin field-sizes($sizes) {
+  @each $size, $variables in $sizes {
+    &.size-#{$size} {
+      @include field-variables($variables);
+    }
+  }
+
+  $breakpoints: (
+    'tablet': $size-breakpoint-tablet,
+    'desktop': $size-breakpoint-desktop,
+    'hd': $size-breakpoint-hd,
+  );
+
+  @each $breakpoint, $min-width in $breakpoints {
+    @media (min-width: $min-width) {
+      @each $size, $variables in $sizes {
+        &.size-#{$size}-#{$breakpoint} {
+          @include field-variables($variables);
+        }
+      }
+    }
+  }
+}
+
+@mixin field-variables($variables) {
+  @each $name, $value in $variables {
+    --field-#{$name}: #{$value};
+  }
+}
+
+/// The radius, font size and padding each size gets from the form control
+/// variables.
+$field-base-sizes: (
+  'sm': (
+    'radius': form-control('size-sm-border-radius'),
+    'font-size': form-control('size-sm-font-size'),
+    'padding': form-control('size-sm-padding'),
+  ),
+  'md': (
+    'radius': form-control('size-md-border-radius'),
+    'font-size': form-control('size-md-font-size'),
+    'padding': form-control('size-md-padding'),
+  ),
+  'lg': (
+    'radius': form-control('size-lg-border-radius'),
+    'font-size': form-control('size-lg-font-size'),
+    'padding': form-control('size-lg-padding'),
+  ),
+);
