@@ -106,10 +106,7 @@ export const RadioGroup: FC<RadioGroupProps> = ({
   const errorMessageId = getErrorMessageId(useId(), error);
   const groupClasses = classNames(
     'hyphen-components__variables__form-control',
-    className,
-    {
-      [styles.loading]: error,
-    }
+    className
   );
 
   return (
@@ -130,7 +127,7 @@ export const RadioGroup: FC<RadioGroupProps> = ({
             )}
           </legend>
         )}
-        <Box direction={direction} gap="sm" className={styles.options}>
+        <Box direction={direction} gap="sm">
           {options &&
             options.map((option) => (
               <RadioInput

@@ -765,7 +765,7 @@ const SidebarMenuButton = React.forwardRef<
         data-sidebar="menu-button"
         data-active={isActive}
         className={classNames(
-          'display-flex w-100 flex-auto p-sm br-sm g-lg flex-direction-row flex-auto align-items-center font-size-sm bw-0 font-weight-medium text-align-left td-none hover:background-color-tertiary font-color-base cursor-pointer',
+          'display-flex w-100 flex-auto p-sm br-sm g-lg flex-direction-row flex-auto align-items-center font-size-sm bw-0 font-weight-medium text-align-left tdl-none hover:background-color-tertiary font-color-base cursor-pointer',
           {
             'background-color-tertiary': isActive,
             'background-color-transparent': !isActive,
@@ -847,7 +847,7 @@ const SidebarMenuSub = React.forwardRef<
     ref={ref}
     data-sidebar="menu-sub"
     className={classNames(
-      'display-flex min-w-0 m-left-xl p-left-sm flex-direction-column g-2xs bw-left-sm border-color-default',
+      'display-flex minw-0 m-left-xl p-left-sm flex-direction-column g-2xs bw-left-sm border-color-default',
       className
     )}
     style={{
@@ -879,7 +879,7 @@ const SidebarMenuSubButton = React.forwardRef<
       data-sidebar="menu-sub-button"
       data-active={isActive}
       className={classNames(
-        'display-flex td-none h-4xl p-left-lg font-color-base minw-0 align-items-center gap-sm overflow-hidden br-sm outline-none hover:background-color-tertiary',
+        'display-flex tdl-none h-4xl p-left-lg font-color-base minw-0 align-items-center g-sm overflow-hidden br-sm outline-none hover:background-color-tertiary',
         {
           'background-color-tertiary': isActive,
           'background-color-transparent': !isActive,

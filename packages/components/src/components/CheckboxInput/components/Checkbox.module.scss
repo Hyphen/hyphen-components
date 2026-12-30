@@ -82,11 +82,9 @@ $lg-dimension: 36px;
     );
   }
 
-  // stylelint-disable
   input[aria-invalid='true'] + div {
-    color: var(--form-control-font-color-error, var(--color-base-danger-500));
+    color: var(--form-control-font-color-error, var(--color-font-danger));
   }
-  // stylelint-enable
 
   input:focus + div {
     outline: 0;

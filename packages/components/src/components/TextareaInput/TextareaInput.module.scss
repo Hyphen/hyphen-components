@@ -208,11 +208,11 @@
   &.error {
     > textarea {
       border-color: var(
-        --form-control-border-color-focus,
+        --form-control-border-color-error,
         var(--INTERNAL_form-control-border-color-error)
       );
       background-color: var(
-        --form-control-border-color-focus,
+        --form-control-background-color-error,
         var(--INTERNAL_form-control-background-color-error)
       );
       color: var(
