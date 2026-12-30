@@ -6,16 +6,17 @@ import React, {
   ReactNode,
   TextareaHTMLAttributes,
 } from 'react';
-import classNames from 'classnames';
 import { ResponsiveProp } from '../../types';
-import { generateResponsiveClasses } from '../../lib/generateResponsiveClasses';
-import { getErrorMessageId } from '../../lib/getErrorMessageId';
 
 import { Box, BoxProps } from '../Box/Box';
-import { HelpText } from '../HelpText/HelpText';
 import { getAutoCompleteValue } from '../../lib/getAutoCompleteValue';
-import styles from './TextareaInputInset.module.scss';
-import { InputValidationMessage } from '../InputValidationMessage/InputValidationMessage';
+import {
+  FieldBox,
+  fieldStyles,
+  getFieldControlProps,
+  InsetField,
+  InsetFieldLabel,
+} from '../Field/Field';
 
 export type TextareaInputInsetSize = 'md' | 'lg';
 export interface TextareaInputInsetProps {
@@ -143,71 +144,54 @@ export const TextareaInputInset: ForwardRefExoticComponent<TextareaInputInsetPro
       },
       ref
     ) => {
-      const errorMessageId = getErrorMessageId(id, error);
-      const responsiveClasses = generateResponsiveClasses('size', size);
-
-      const inputWrapperClasses = classNames(
-        'hyphen-components__variables__form-control',
-        styles['text-input-wrapper'],
-        ...responsiveClasses.map((c) => styles[c]),
-        {
-          [styles.disabled]: isDisabled,
-        }
-      );
-
       const computedInputProps: TextareaInputInsetProps['inputProps'] = {
         ...inputProps, // These are spread first so that we don't have top level props overwritten by the user.
-        'aria-required': isRequired,
-        'aria-invalid': !!error,
-        'aria-describedby':
-          classNames(inputProps['aria-describedby'], errorMessageId) ||
-          undefined,
-        'aria-label': label,
-        'aria-labelledby': label ? `${id}Label` : undefined,
+        ...getFieldControlProps({
+          className: fieldStyles[`resize-${resize}`],
+          describedBy: inputProps['aria-describedby'],
+          error,
+          id,
+          isDisabled,
+          isRequired,
+          label,
+        }),
         autoComplete: getAutoCompleteValue(autoComplete),
         autoFocus,
-        className: classNames(styles[`textarea-resize-${resize}`], {
-          [styles.error]: error,
-        }),
-        disabled: isDisabled,
-        id,
         maxLength,
         name,
         onBlur,
         onChange,
         onFocus,
         placeholder,
-        required: isRequired,
         rows,
         value,
       };
 
       return (
-        <Box width="100" ref={ref} className={className}>
-          <Box
+        <InsetField
+          className={className}
+          error={error}
+          helpText={helpText}
+          id={id}
+          ref={ref}
+        >
+          <FieldBox
+            control="textarea"
             display="block"
-            position="relative"
-            className={inputWrapperClasses}
+            error={error}
+            isDisabled={isDisabled}
+            isInset
+            size={size}
           >
             <Box as="textarea" {...computedInputProps} />
-            <label
-              htmlFor={id}
-              className={styles['text-input-label']}
-              id={`${id}Label`}
-            >
-              {label}
-              {isRequired && requiredIndicator && (
-                <span>{requiredIndicator}</span>
-              )}
-            </label>
-          </Box>
-          {helpText && <HelpText>{helpText}</HelpText>}
-          {error && error !== true && (
-            <InputValidationMessage id={errorMessageId}>
-              {error}
-            </InputValidationMessage>
-          )}
-        </Box>
+            <InsetFieldLabel
+              id={id}
+              isRequired={isRequired}
+              label={label}
+              requiredIndicator={requiredIndicator}
+            />
+          </FieldBox>
+        </InsetField>
       );
     }
   );

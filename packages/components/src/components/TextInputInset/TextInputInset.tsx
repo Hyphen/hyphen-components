@@ -8,17 +8,18 @@ import React, {
   ReactNode,
   InputHTMLAttributes,
 } from 'react';
-import classNames from 'classnames';
 import { ResponsiveProp } from '../../types';
-import { generateResponsiveClasses } from '../../lib/generateResponsiveClasses';
-import { getErrorMessageId } from '../../lib/getErrorMessageId';
 
 import { Box, BoxProps } from '../Box/Box';
-import { HelpText } from '../HelpText/HelpText';
-import { Icon } from '../Icon/Icon';
 import { getAutoCompleteValue } from '../../lib/getAutoCompleteValue';
-import styles from './TextInputInset.module.scss';
-import { InputValidationMessage } from '../InputValidationMessage/InputValidationMessage';
+import {
+  FieldAffix,
+  FieldBox,
+  FieldClearButton,
+  getFieldControlProps,
+  InsetField,
+  InsetFieldLabel,
+} from '../Field/Field';
 
 export type TextInputInsetSize = 'md' | 'lg';
 export interface TextInputInsetProps {
@@ -150,117 +151,66 @@ export const TextInputInset: ForwardRefExoticComponent<TextInputInsetProps> =
       },
       ref
     ) => {
-      const errorMessageId = getErrorMessageId(id, error);
-      const responsiveClasses = generateResponsiveClasses('size', size);
-
-      const inputWrapperClasses = classNames(
-        'hyphen-components__variables__form-control',
-        styles['text-input-wrapper'],
-        ...responsiveClasses.map((c) => styles[c]),
-        {
-          [styles.error]: error,
-          [styles.disabled]: isDisabled,
-        }
-      );
-
-      const clearBtnClasses = styles['clear-button'];
-
-      const renderClearIcon = (): ReactNode => {
-        const handleKeyPress = (
-          event: KeyboardEvent<HTMLButtonElement>
-        ): void => {
-          if (event.keyCode === 13 && onClear) onClear(event);
-        };
-
-        return (
-          <button
-            type="button"
-            onClick={onClear}
-            onKeyUp={handleKeyPress}
-            className={clearBtnClasses}
-            data-testid="text-input-clear-button"
-            aria-label="clear input"
-          >
-            <Icon name="remove" className="display-block" />
-          </button>
-        );
-      };
-
       const computedInputProps: TextInputInsetProps['inputProps'] = {
         ...inputProps, // These are spread first so that we don't have top level props overwritten by the user.
-        'aria-required': isRequired,
-        'aria-invalid': !!error,
-        'aria-describedby':
-          classNames(inputProps['aria-describedby'], errorMessageId) ||
-          undefined,
-        'aria-label': label,
-        'aria-labelledby': label ? `${id}Label` : undefined,
+        ...getFieldControlProps({
+          className: inputProps.className,
+          describedBy: inputProps['aria-describedby'],
+          error,
+          id,
+          isDisabled,
+          isRequired,
+          label,
+        }),
         autoComplete: getAutoCompleteValue(autoComplete),
         autoFocus,
-        disabled: isDisabled,
-        id,
         maxLength,
         name,
         onBlur,
         onChange,
         onFocus,
         placeholder,
-        required: isRequired,
         type,
         value,
-        className: classNames(inputProps.className),
       };
 
       return (
-        <Box width="100" ref={ref}>
-          <Box direction="row" className={inputWrapperClasses}>
+        <InsetField error={error} helpText={helpText} id={id} ref={ref}>
+          <FieldBox
+            control="text"
+            direction="row"
+            error={error}
+            isDisabled={isDisabled}
+            isInset
+            size={size}
+          >
             {prefix && (
-              <Box
+              <FieldAffix
+                position="prefix"
                 color="base"
                 alignItems="center"
                 justifyContent="center"
-                background="secondary"
-                className={classNames(styles.prefix, 'ws-nowrap')}
               >
                 {prefix}
-              </Box>
+              </FieldAffix>
             )}
-            <Box
-              direction="row"
-              position="relative"
-              className="label-input-wrapper"
-              flex="auto"
-            >
+            <Box direction="row" position="relative" flex="auto">
               <Box as="input" {...computedInputProps} />
-              {!!onClear && !!value && renderClearIcon()}
-              <label
-                htmlFor={id}
-                className={styles['text-input-label']}
-                id={`${id}Label`}
-              >
-                {label}
-                {isRequired && requiredIndicator && (
-                  <span>{requiredIndicator}</span>
-                )}
-              </label>
+              {!!onClear && !!value && <FieldClearButton onClear={onClear} />}
+              <InsetFieldLabel
+                id={id}
+                isRequired={isRequired}
+                label={label}
+                requiredIndicator={requiredIndicator}
+              />
             </Box>
             {suffix && (
-              <Box
-                color="base"
-                background="secondary"
-                className={classNames(styles.suffix, 'ws-nowrap')}
-              >
+              <FieldAffix position="suffix" color="base">
                 {suffix}
-              </Box>
+              </FieldAffix>
             )}
-          </Box>
-          {helpText && <HelpText>{helpText}</HelpText>}
-          {error && error !== true && (
-            <InputValidationMessage id={errorMessageId}>
-              {error}
-            </InputValidationMessage>
-          )}
-        </Box>
+          </FieldBox>
+        </InsetField>
       );
     }
   );

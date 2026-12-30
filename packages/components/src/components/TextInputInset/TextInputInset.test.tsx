@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, fireEvent, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { TextInputInset } from './TextInputInset';
 
 const baseProps = {
@@ -63,7 +64,7 @@ describe('TextInput', () => {
         expect(clearButton).toBeInTheDocument();
       });
 
-      test('onClear event fires callback function', () => {
+      test('onClear fires once per click or Enter press', async () => {
         const mockedHandleClear = jest.fn(() => null);
 
         render(<TextInputInset {...baseProps} onClear={mockedHandleClear} />);
@@ -72,9 +73,12 @@ describe('TextInput', () => {
 
         fireEvent.click(clearButton);
         expect(mockedHandleClear).toHaveBeenCalledTimes(1);
-        fireEvent.keyUp(clearButton, { keyCode: 13 });
+
+        clearButton.focus();
+        await userEvent.keyboard('{Enter}');
         expect(mockedHandleClear).toHaveBeenCalledTimes(2);
-        fireEvent.keyUp(clearButton, { keyCode: 99 });
+        // Browsers send this after the click. It must not clear a second time.
+        fireEvent.keyUp(clearButton, { key: 'Enter', keyCode: 13 });
         expect(mockedHandleClear).toHaveBeenCalledTimes(2);
       });
     });

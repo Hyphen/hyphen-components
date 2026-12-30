@@ -7,17 +7,17 @@ import React, {
   ForwardRefExoticComponent,
   ReactNode,
 } from 'react';
-import classNames from 'classnames';
 import { ResponsiveProp } from '../../types';
-import { generateResponsiveClasses } from '../../lib/generateResponsiveClasses';
-import { getErrorMessageId } from '../../lib/getErrorMessageId';
 
 import { Box, BoxProps } from '../Box/Box';
-import { HelpText } from '../HelpText/HelpText';
-import { Icon } from '../Icon/Icon';
 import { getAutoCompleteValue } from '../../lib/getAutoCompleteValue';
-import styles from './SelectInputInset.module.scss';
-import { InputValidationMessage } from '../InputValidationMessage/InputValidationMessage';
+import {
+  FieldBox,
+  FieldClearButton,
+  getFieldControlProps,
+  InsetField,
+  InsetFieldLabel,
+} from '../Field/Field';
 
 export type SelectInputInsetSize = 'md' | 'lg';
 export interface SelectInputInsetProps {
@@ -136,71 +136,35 @@ export const SelectInputInset: ForwardRefExoticComponent<SelectInputInsetProps> 
       const placeholderOption = { value: '', label: placeholder };
       const optionsWithPlaceholder = [{ ...placeholderOption }, ...options];
 
-      const errorMessageId = getErrorMessageId(id, error);
-      const responsiveClasses = generateResponsiveClasses('size', size);
-
-      const inputWrapperClasses = classNames(
-        'hyphen-components__variables__form-control',
-        styles['text-input-wrapper'],
-        ...responsiveClasses.map((c) => styles[c]),
-        {
-          [styles.error]: error,
-          [styles.disabled]: isDisabled,
-        }
-      );
-
-      const clearBtnClasses = styles['clear-button'];
-
-      const renderClearIcon = (): ReactNode => {
-        const handleKeyPress = (
-          event: KeyboardEvent<HTMLButtonElement>
-        ): void => {
-          if (event.keyCode === 13 && onClear) onClear(event);
-        };
-
-        return (
-          <button
-            type="button"
-            onClick={onClear}
-            onKeyUp={handleKeyPress}
-            className={clearBtnClasses}
-            data-testid="text-input-clear-button"
-            aria-label="clear input"
-          >
-            <Icon name="remove" className="display-block" />
-          </button>
-        );
-      };
-
       const computedInputProps: SelectInputInsetProps['inputProps'] = {
         ...inputProps, // These are spread first so that we don't have top level props overwritten by the user.
-        'aria-required': isRequired,
-        'aria-invalid': !!error,
-        'aria-describedby':
-          classNames(inputProps['aria-describedby'], errorMessageId) ||
-          undefined,
-        'aria-label': label,
-        'aria-labelledby': label ? `${id}Label` : undefined,
+        ...getFieldControlProps({
+          className: inputProps.className,
+          describedBy: inputProps['aria-describedby'],
+          error,
+          id,
+          isDisabled,
+          isRequired,
+          label,
+        }),
         autoComplete: getAutoCompleteValue(autoComplete),
         autoFocus,
-        disabled: isDisabled,
-        id,
         name,
         onBlur,
         onChange,
         onFocus,
-        required: isRequired,
         value: value ?? '',
-        className: classNames(inputProps.className),
       };
 
       return (
-        <div ref={ref}>
-          <Box
+        <InsetField error={error} helpText={helpText} id={id} ref={ref}>
+          <FieldBox
+            control="select"
             direction="row"
-            flex="auto"
-            position="relative"
-            className={inputWrapperClasses}
+            error={error}
+            isDisabled={isDisabled}
+            isInset
+            size={size}
           >
             <Box as="select" {...computedInputProps}>
               {optionsWithPlaceholder.map((option) => (
@@ -216,25 +180,15 @@ export const SelectInputInset: ForwardRefExoticComponent<SelectInputInsetProps> 
                 </Box>
               ))}
             </Box>
-            {!!onClear && !!value && renderClearIcon()}
-            <label
-              htmlFor={id}
-              className={styles['select-input-label']}
-              id={`${id}Label`}
-            >
-              {label}
-              {isRequired && requiredIndicator && (
-                <span>{requiredIndicator}</span>
-              )}
-            </label>
-          </Box>
-          {helpText && <HelpText>{helpText}</HelpText>}
-          {error && error !== true && (
-            <InputValidationMessage id={errorMessageId}>
-              {error}
-            </InputValidationMessage>
-          )}
-        </div>
+            {!!onClear && !!value && <FieldClearButton onClear={onClear} />}
+            <InsetFieldLabel
+              id={id}
+              isRequired={isRequired}
+              label={label}
+              requiredIndicator={requiredIndicator}
+            />
+          </FieldBox>
+        </InsetField>
       );
     }
   );

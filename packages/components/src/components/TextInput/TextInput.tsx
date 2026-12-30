@@ -11,14 +11,16 @@ import React, {
 } from 'react';
 
 import { FormControl, FormControlProps } from '../FormControl/FormControl';
-import { Icon } from '../Icon/Icon';
 import { ResponsiveProp } from '../../types';
 import classNames from 'classnames';
 
-import { generateResponsiveClasses } from '../../lib/generateResponsiveClasses';
-import { getErrorMessageId } from '../../lib/getErrorMessageId';
 import { getAutoCompleteValue } from '../../lib/getAutoCompleteValue';
-import styles from './TextInput.module.scss';
+import {
+  FieldAffix,
+  FieldBox,
+  FieldClearButton,
+  getFieldControlProps,
+} from '../Field/Field';
 
 export type TextInputSizeType = 'sm' | 'md' | 'lg';
 interface TextInputOwnProps {
@@ -161,70 +163,30 @@ export const TextInput: ForwardRefExoticComponent<TextInputProps> = forwardRef<
     },
     ref
   ) => {
-    const errorMessageId = getErrorMessageId(id, error);
-    const responsiveClasses = generateResponsiveClasses('size', size);
-
-    const inputWrapperClasses = classNames(
-      'hyphen-components__variables__form-control',
-      styles['text-input-wrapper'],
-      ...responsiveClasses.map((c) => styles[c]),
-      {
-        [styles.error]: error,
-        [styles.disabled]: isDisabled,
-        [styles['is-clearable']]: onClear,
-      }
-    );
-
-    const clearBtnClasses = styles['clear-button'];
-
-    const renderClearIcon = (): ReactNode => {
-      const handleKeyPress = (
-        event: KeyboardEvent<HTMLButtonElement>
-      ): void => {
-        if (event.keyCode === 13 && onClear) onClear(event);
-      };
-
-      return (
-        <button
-          type="button"
-          onClick={onClear}
-          onKeyUp={handleKeyPress}
-          className={clearBtnClasses}
-          data-testid="text-input-clear-button"
-          aria-label="clear input"
-        >
-          <Icon name="remove" className="display-block" />
-        </button>
-      );
-    };
-
     const computedInputProps: TextInputProps['inputProps'] = {
       ...inputProps, // These are spread first so that we don't have top level props overwritten by the user.
-      'aria-required': isRequired,
-      'aria-invalid': !!error,
-      'aria-describedby':
-        classNames(inputProps['aria-describedby'], errorMessageId) ||
-        undefined,
-      'aria-label': label,
-      'aria-labelledby': label && !hideLabel ? `${id}Label` : undefined,
+      ...getFieldControlProps({
+        className: classNames(inputProps.className, {
+          'p-h-0': !suffix && !prefix,
+        }),
+        describedBy: inputProps['aria-describedby'],
+        error,
+        hideLabel,
+        id,
+        isDisabled,
+        isRequired,
+        label,
+      }),
       autoComplete: getAutoCompleteValue(autoComplete),
       autoFocus,
-      disabled: isDisabled,
-      id,
       maxLength,
       name,
       onBlur,
       onChange,
       onFocus,
       placeholder,
-      required: isRequired,
       type,
       value,
-      className: classNames(inputProps.className, {
-        // 'p-left-xs p-left-xs-tablet p-left-xs-desktop p-left-xs-hd': prefix,
-        // 'p-right-xs p-right-xs-tablet p-right-xs-desktop p-right-xs-hd': suffix,
-        'p-h-0': !suffix && !prefix,
-      }),
     };
 
     return (
@@ -240,30 +202,27 @@ export const TextInput: ForwardRefExoticComponent<TextInputProps> = forwardRef<
         ref={ref}
         {...restProps}
       >
-        <Box direction="row" overflow="hidden" className={inputWrapperClasses}>
+        <FieldBox
+          control="text"
+          direction="row"
+          error={error}
+          isDisabled={isDisabled}
+          overflow="hidden"
+          size={size}
+        >
           {prefix && (
-            <Box
-              color="secondary"
-              background="secondary"
-              className={classNames(styles.prefix, 'ws-nowrap')}
-            >
+            <FieldAffix position="prefix" color="secondary">
               {prefix}
-            </Box>
+            </FieldAffix>
           )}
-
           <Box as="input" {...computedInputProps} />
-
-          {!!onClear && !!value && renderClearIcon()}
+          {!!onClear && !!value && <FieldClearButton onClear={onClear} />}
           {suffix && (
-            <Box
-              color="secondary"
-              background="secondary"
-              className={classNames(styles.suffix, 'ws-nowrap')}
-            >
+            <FieldAffix position="suffix" color="secondary">
               {suffix}
-            </Box>
+            </FieldAffix>
           )}
-        </Box>
+        </FieldBox>
       </FormControl>
     );
   }

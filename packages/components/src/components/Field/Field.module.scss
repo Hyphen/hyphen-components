@@ -1,0 +1,371 @@
+@use '../../styles/form-control' as *;
+
+/*
+ * The one stylesheet for the text, textarea and native select fields.
+ *
+ *   .field     the box: border, background, focus and error states
+ *   .control   the input, textarea or select inside it
+ *   .inset     the label floats inside the box instead of sitting above it
+ *   .select    adds the chevron
+ *   .textarea  only needed for the differences listed at the end
+ *
+ * A size only sets the `--field-*` variables. The rules below read them, so
+ * each rule is written once and responsive sizes need nothing extra.
+ */
+
+@mixin disabled {
+  background-color: var(--color-background-disabled);
+  color: var(--color-font-disabled);
+  /* iOS needs the text fill too: https://stackoverflow.com/questions/262158/disabled-input-text-color-on-ios */
+  -webkit-text-fill-color: var(--color-font-disabled);
+  opacity: 1;
+
+  &:hover {
+    cursor: not-allowed;
+  }
+}
+
+.field {
+  position: relative;
+  border: 1px solid form-control('border-color');
+  background-color: form-control('background-color');
+  font-family: form-control('font-family');
+
+  border-radius: var(--field-radius);
+  font-size: var(--field-font-size);
+
+  @include field-sizes($field-base-sizes);
+
+  .prefix,
+  .suffix {
+    padding: var(--field-padding);
+  }
+
+  .control {
+    display: flex;
+    box-sizing: border-box;
+    transition-duration: 300ms;
+    transition-property: border, background-color;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1);
+    border: none;
+    border-radius: var(--field-radius);
+    background-color: transparent;
+    padding: var(--field-padding);
+    width: 100%;
+    line-height: form-control('line-height');
+    color: form-control('font-color');
+
+    &::placeholder {
+      opacity: 1;
+      color: var(--color-font-placeholder);
+    }
+
+    &.placeholder {
+      color: var(--color-font-placeholder);
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:disabled {
+      @include disabled;
+
+      background-color: transparent;
+    }
+  }
+
+  .clear-button {
+    transition-duration: 0.2s;
+    transition-property: color;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    cursor: pointer;
+    padding: var(--field-padding) var(--field-padding) var(--field-padding) 0;
+    color: form-control('icon-color');
+    font-style: inherit;
+
+    &:hover {
+      color: var(
+        --form-control-icon-hover-color,
+        var(--INTERNAL_form-control-icon-color-hover)
+      );
+    }
+  }
+
+  &:focus-within {
+    outline: none;
+    border-color: var(--color-border-active);
+    box-shadow: form-control('box-shadow-focus');
+  }
+
+  &.disabled {
+    @include disabled;
+  }
+
+  /* After `.disabled`, so a field that is both keeps its error background. */
+  &.error {
+    background-color: form-control('background-color-error');
+
+    .control,
+    .label {
+      color: var(
+        --form-control-font-color,
+        var(--INTERNAL_form-control-input-color-error)
+      );
+    }
+
+    &:focus-within {
+      background-color: form-control('background-color');
+    }
+
+    .control:focus,
+    .control:focus + .label {
+      color: form-control('font-color');
+    }
+  }
+}
+
+/* ---- Label inside the field ---- */
+
+.inset {
+  @include field-sizes(
+    (
+      'md': (
+        'value-top': calc(#{form-control('size-lg-padding')} + 12px),
+        'label-padding': calc(var(--field-padding) + 1px),
+        'label-scale': 0.6875,
+        'clear-padding-left': var(--field-padding),
+      ),
+      'lg': (
+        'value-top': calc(#{form-control('size-lg-padding')} + 16px),
+        'label-padding': calc(var(--field-padding) + 4px),
+        'label-scale': 0.75,
+        'clear-padding-left': 0,
+      ),
+    )
+  );
+
+  .label {
+    position: absolute;
+    top: 0;
+    transform-origin: 0 0;
+    transition:
+      opacity 0.1s ease-in-out,
+      transform 0.1s ease-in-out;
+    cursor: text;
+    padding: var(--field-label-padding);
+    white-space: nowrap;
+    color: var(--form-control-label-font-color, #{form-control('font-color')});
+    font-size: 1rem;
+    font-weight: form-control('label-font-weight');
+  }
+
+  .control {
+    padding: var(--field-value-top) var(--field-padding)
+      calc(var(--field-padding) - 6px);
+
+    &::placeholder {
+      color: transparent;
+    }
+
+    &:disabled + .label {
+      cursor: not-allowed;
+    }
+
+    /* Float the label above the value. */
+    &:focus + .label,
+    &:not(:placeholder-shown) ~ .label {
+      transform: scale(var(--field-label-scale)) translateY(-0.25rem)
+        translateX(0.15rem);
+      opacity: 0.75;
+    }
+  }
+
+  .clear-button {
+    padding-left: var(--field-clear-padding-left);
+  }
+
+  .prefix {
+    border-radius: var(--field-radius) 0 0 var(--field-radius);
+  }
+
+  .suffix {
+    border-radius: 0 var(--field-radius) var(--field-radius) 0;
+  }
+}
+
+/* ---- Select ---- */
+
+.select {
+  @include field-sizes(
+    (
+      'sm': (
+        'padding-y': var(--field-padding),
+        'padding-right': var(--size-spacing-2xl),
+        'chevron-top': calc(var(--size-spacing-sm) + 6px),
+        'chevron-width': 8px,
+        'chevron-left-stroke': 8px,
+      ),
+      'md': (
+        'padding-y': var(--field-padding),
+        'padding-right': var(--size-spacing-3xl),
+        'chevron-top': calc(var(--size-spacing-md) + 10px),
+        'chevron-width': 10px,
+        'chevron-left-stroke': 10px,
+      ),
+      'lg': (
+        'padding-y': calc(var(--field-padding) - 1px),
+        'padding-right': var(--size-spacing-3xl),
+        'chevron-top': calc(var(--size-spacing-md) + 9px),
+        'chevron-width': 10px,
+        'chevron-left-stroke': 11px,
+      ),
+    )
+  );
+
+  .control {
+    appearance: none;
+    padding: var(--field-padding-y) var(--field-padding-right)
+      var(--field-padding-y) var(--field-padding);
+
+    /* Some browsers draw the open menu in their own light colors. */
+    option {
+      background-color: form-control('background-color');
+      color: form-control('font-color');
+    }
+  }
+
+  /* The two strokes of the chevron. */
+  &::before,
+  &::after {
+    position: absolute;
+    top: var(--field-chevron-top);
+    transform-origin: 50% 50%;
+    border-radius: 100px;
+    background: var(--color-base-grey-300);
+    width: var(--field-chevron-width);
+    height: 2px;
+    pointer-events: none;
+    content: '';
+  }
+
+  /* Above the disabled background color. */
+  &::before {
+    right: calc(var(--size-spacing-sm) + var(--field-chevron-left-stroke));
+    transform: rotate(42deg);
+    z-index: 1;
+  }
+
+  &::after {
+    right: calc(var(--size-spacing-sm) + 3px);
+    transform: rotate(-42deg);
+  }
+}
+
+.select.inset {
+  @include field-sizes(
+    (
+      'md': (
+        'chevron-top': calc(var(--size-spacing-md) + 12px),
+      ),
+      'lg': (
+        'chevron-top': calc(var(--size-spacing-md) + 14px),
+      ),
+    )
+  );
+
+  &::before {
+    right: calc(var(--size-spacing-sm) + 7px);
+  }
+
+  &::after {
+    right: calc(var(--size-spacing-sm) + 1px);
+  }
+
+  .control {
+    padding: var(--field-value-top) var(--field-padding-right)
+      calc(var(--field-padding) - 6px) var(--field-padding);
+  }
+
+  .label {
+    padding: var(--field-padding);
+  }
+
+  .clear-button {
+    position: absolute;
+    right: var(--size-spacing-xl);
+    height: 100%;
+  }
+}
+
+/*
+ * ---- Differences between fields ----
+ *
+ * These four fields draw focus or errors their own way. Nothing depends on the
+ * differences: delete a block to give that field the shared look.
+ */
+
+.select:not(.inset).error:not(:focus-within) {
+  border-color: form-control('border-color-error');
+}
+
+.textarea:not(.inset).error:focus-within {
+  border-color: form-control('border-color-focus');
+}
+
+.select.inset:focus-within {
+  border-color: form-control('border-color');
+  box-shadow:
+    form-control('box-shadow-focus'),
+    inset 0 0 0 1px form-control('border-color-focus');
+}
+
+.textarea.inset {
+  &:focus-within {
+    border-color: form-control('border-color');
+    box-shadow: none;
+  }
+
+  .control:focus {
+    box-shadow:
+      form-control('box-shadow-focus'),
+      inset 0 0 0 1px form-control('border-color-focus');
+  }
+
+  &.error {
+    .control {
+      box-shadow:
+        form-control('box-shadow'),
+        inset 0 0 0 1px form-control('border-color-error');
+    }
+
+    .control:focus {
+      border: 1px solid var(--color-border-active);
+      box-shadow: form-control('box-shadow-focus');
+    }
+
+    &.disabled {
+      background-color: var(--color-background-disabled);
+    }
+  }
+}
+
+/* ---- Textarea resizing ---- */
+
+.resize-both {
+  resize: both;
+}
+
+.resize-horizontal {
+  resize: horizontal;
+}
+
+.resize-vertical {
+  resize: vertical;
+}
+
+.resize-none {
+  resize: none;
+}
