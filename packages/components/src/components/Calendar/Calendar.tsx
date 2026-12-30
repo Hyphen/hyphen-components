@@ -25,8 +25,7 @@ function Calendar({
       style={
         {
           '--rdp-accent-color': 'var(--color-font-base)',
-          '--rdp-accent-background-color':
-            'var(--color-background-color-button-primary)',
+          '--rdp-accent-background-color': 'var(--color-background-tertiary)',
           '--rdp-weekday-opacity': '1',
           '--rdp-day-height': 'var(--size-dimension-4xl)',
           '--rdp-day-width': 'var(--size-dimension-4xl)',
@@ -57,11 +56,11 @@ function Calendar({
           'display-flex flex-direction-row w-100 g-md position-absolute h-4xl align-items-center justify-content-space-between'
         ),
         button_previous: classNames(
-          'p-0 select-none background-color-transparent bw-0',
+          'p-0 background-color-transparent bw-0',
           defaultClassNames.button_previous
         ),
         button_next: classNames(
-          'p-0 select-none background-color-transparent bw-0',
+          'p-0 background-color-transparent bw-0',
           defaultClassNames.button_next
         ),
         month_caption: classNames(

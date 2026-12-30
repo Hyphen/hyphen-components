@@ -272,7 +272,7 @@
       &:global(.react-select__control--is-focused) {
         border: 1px solid var(--color-border-active);
         box-shadow: var(
-          --form-control-box-shadow,
+          --form-control-box-shadow-focus,
           var(--INTERNAL_form-control-box-shadow-focus)
         );
       }

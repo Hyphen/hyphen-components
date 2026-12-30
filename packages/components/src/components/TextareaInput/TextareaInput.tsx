@@ -135,7 +135,6 @@ export const TextareaInput: FC<TextareaInputProps> = ({
     ...responsiveClasses.map((c) => styles[c]),
     {
       [styles.error]: error,
-      [styles.disabled]: isDisabled,
     }
   );
 

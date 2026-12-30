@@ -390,7 +390,7 @@
     &:hover {
       color: var(
         --form-control-icon-hover-color,
-        var(--INTERNAL_form-control-icon-hover-color)
+        var(--INTERNAL_form-control-icon-color-hover)
       );
     }
   }

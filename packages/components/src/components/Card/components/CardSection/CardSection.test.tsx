@@ -10,7 +10,23 @@ describe('Card/CardSection', () => {
 
   test('is subdued', () => {
     const { container } = render(<CardSection subdued>subdued</CardSection>);
-    expect(container.children[0].classList).toContain('card-subdued');
+    expect(container.children[0].classList).toContain(
+      'background-color-secondary'
+    );
+  });
+
+  test('an explicit background wins over subdued', () => {
+    const { container } = render(
+      <CardSection subdued background="tertiary">
+        subdued
+      </CardSection>
+    );
+    expect(container.children[0].classList).toContain(
+      'background-color-tertiary'
+    );
+    expect(container.children[0].classList).not.toContain(
+      'background-color-secondary'
+    );
   });
 
   test('title is rendered as h4 if defined as a string', () => {

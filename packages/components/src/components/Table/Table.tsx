@@ -125,9 +125,7 @@ export const Table = <TRow extends object = Row,>({
 
   const tableClasses = classNames(styles.table, {
     [styles.fixed]: useFixedTableLayout,
-    [styles.striped]: isStriped,
     [styles.borderless]: isBorderless,
-    [styles.compact]: isCompact,
   });
 
   return (

@@ -268,8 +268,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
       ['--drawer-width' as any]: dynamicWidth,
     };
 
-    const overlayClassnames = classNames(styles.overlay, styles.drawer, {
-      [styles['hide-overlay']]: hideOverlay,
+    const overlayClassnames = classNames(styles.drawer, {
       [styles[`hide-overlay-${placement}`]]: hideOverlay,
       'position-fixed': containerRef === undefined,
       'position-absolute': containerRef !== undefined,
@@ -277,10 +276,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
 
     const contentClassnames = classNames(
       styles['drawer-content'],
-      styles[placement],
-      {
-        [styles['hide-overlay']]: hideOverlay,
-      }
+      styles[placement]
     );
 
     const parentElement = containerRef?.current

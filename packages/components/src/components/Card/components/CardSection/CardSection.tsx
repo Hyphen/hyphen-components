@@ -34,7 +34,7 @@ interface CardSectionOwnProps {
    */
   className?: string;
   /**
-   * Visually subdued the appearance of the section.
+   * Gives the section the subdued background. An explicit `background` takes precedence.
    */
   subdued?: boolean;
   /**
@@ -75,14 +75,13 @@ export const CardSection: FC<CardSectionProps> = ({
     {
       [styles['card-section-border']]:
         borderColor === undefined && borderWidth === undefined,
-      [styles['card-subdued']]: subdued,
     },
     className
   );
 
   return (
     <Box
-      background={background}
+      background={background ?? (subdued ? 'secondary' : undefined)}
       borderColor={borderColor}
       borderWidth={borderWidth}
       className={sectionClasses}

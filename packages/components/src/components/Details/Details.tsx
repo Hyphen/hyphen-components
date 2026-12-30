@@ -18,11 +18,7 @@ export const DetailsBaseComponent = React.forwardRef<
   HTMLDetailsElement,
   DetailsProps
 >(({ children, className, display = 'block', isOpen, ...restProps }, ref) => {
-  const detailsClasses = classNames(
-    className,
-    styles['details-reset'],
-    styles.details
-  );
+  const detailsClasses = classNames(className, styles['details-reset']);
 
   return (
     <Box

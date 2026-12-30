@@ -146,11 +146,10 @@ export const SelectInputInset: ForwardRefExoticComponent<SelectInputInsetProps> 
         {
           [styles.error]: error,
           [styles.disabled]: isDisabled,
-          [styles['is-clearable']]: onClear,
         }
       );
 
-      const clearBtnClasses = classNames(styles['clear-button'], styles.md);
+      const clearBtnClasses = styles['clear-button'];
 
       const renderClearIcon = (): ReactNode => {
         const handleKeyPress = (

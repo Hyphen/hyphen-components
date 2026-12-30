@@ -175,7 +175,7 @@ export const TextInput: ForwardRefExoticComponent<TextInputProps> = forwardRef<
       }
     );
 
-    const clearBtnClasses = classNames(styles['clear-button'], styles.md);
+    const clearBtnClasses = styles['clear-button'];
 
     const renderClearIcon = (): ReactNode => {
       const handleKeyPress = (

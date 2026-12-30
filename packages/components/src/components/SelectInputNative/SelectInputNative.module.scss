@@ -205,7 +205,7 @@
     outline: none;
     border: 1px solid var(--color-border-active);
     box-shadow: var(
-      --form-control-box-shadow,
+      --form-control-box-shadow-focus,
       var(--INTERNAL_form-control-box-shadow-focus)
     );
   }
@@ -339,7 +339,7 @@
       var(--INTERNAL_form-control-border-color-error)
     );
     background-color: var(
-      --form-control-border-color-error,
+      --form-control-background-color-error,
       var(--INTERNAL_form-control-background-color-error)
     );
 
@@ -366,7 +366,7 @@
         background-color: transparent;
         color: var(
           --form-control-font-color,
-          var(--INTERNAL_form-control-label-color)
+          var(--INTERNAL_form-control-font-color)
         );
       }
     }

@@ -7,8 +7,11 @@
     border-bottom-width: 0;
   }
 
-  &.hoverable {
-    background-color: var(--table-row-hover-background);
+  &.hoverable:hover {
+    background-color: var(
+      --table-row-hover-background,
+      var(--color-background-secondary)
+    );
   }
 }
 

@@ -48,7 +48,7 @@
       )
       var(
         --form-control-size-md-padding,
-        var(--INTERNAL_form-control-size-sm-padding)
+        var(--INTERNAL_form-control-size-md-padding)
       );
     border-radius: var(
       --form-control-size-md-border-radius,
@@ -120,7 +120,7 @@
       )
       var(
         --form-control-size-lg-padding,
-        var(--INTERNAL_form-control-size-md-padding)
+        var(--INTERNAL_form-control-size-lg-padding)
       );
     border-radius: var(
       --form-control-size-lg-border-radius,
@@ -181,10 +181,14 @@
   font-size: 1rem;
   transform-origin: 0 0;
   transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
-  font-weight: --form-control-label-font-weight,
-    var(--INTERNAL_form-control-label-font-weigh);
-  color: --form-control-label-font-color,
-    var(--INTERNAL_form-control-label-font-color);
+  font-weight: var(
+    --form-control-label-font-weight,
+    var(--INTERNAL_form-control-label-font-weight)
+  );
+  color: var(
+    --form-control-label-font-color,
+    var(--form-control-font-color, var(--INTERNAL_form-control-font-color))
+  );
   cursor: text;
   white-space: nowrap;
 }
@@ -336,12 +340,12 @@
       background-color: transparent;
       color: var(
         --form-control-font-color,
-        var(--INTERNAL_form-control-label-color)
+        var(--INTERNAL_form-control-font-color)
       );
       + label {
         color: var(
           --form-control-font-color,
-          var(--INTERNAL_form-control-label-color)
+          var(--INTERNAL_form-control-font-color)
         );
 
       }
@@ -402,7 +406,7 @@
     &:hover {
       color: var(
         --form-control-icon-hover-color,
-        var(--INTERNAL_form-control-icon-hover-color)
+        var(--INTERNAL_form-control-icon-color-hover)
       );
     }
   }

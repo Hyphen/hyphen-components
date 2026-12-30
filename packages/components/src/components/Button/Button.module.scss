@@ -97,10 +97,10 @@
   position: relative;
   transition-duration: 0.1s;
   transition-property: background-color, border, box-shadow, color;
-  transition-timing-function: cubic-bezier(0.67, 0.83, 0.67);
+  transition-timing-function: ease;
   text-align: center;
   text-decoration: none;
-  font-weight: var(--size-font-weight-semi-bold);
+  font-weight: var(--size-font-weight-semibold);
 
   &:hover {
     text-decoration: none;

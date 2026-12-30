@@ -51,7 +51,7 @@ const ToggleGroup = forwardRef<
         <ToggleGroupPrimitive.Root
           ref={ref}
           className={classNames(
-            'display-flex align-items-center justify-content-start',
+            'display-flex align-items-center',
             className,
             cssShorthandToClasses('g', gap)
           )}

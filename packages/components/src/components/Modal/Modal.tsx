@@ -123,7 +123,7 @@ export const ModalBaseComponent = forwardRef<
 
     const maxWidthCss = getDimensionCss('mw', maxWidth);
 
-    const overlayClassnames = classNames(styles.overlay, styles.modal, {
+    const overlayClassnames = classNames(styles.modal, {
       fullscreen: fullScreenMobile,
     });
     const contentClassnames = classNames(

@@ -16,10 +16,6 @@
   flex-shrink: 0;
 }
 
-.group-data-[collapsible='icon']:hidden {
-  display: none;
-}
-
 :global(
     .group[data-collapsible='icon'][data-state='collapsed']
       .group-data-collapsible-icon-hidden
