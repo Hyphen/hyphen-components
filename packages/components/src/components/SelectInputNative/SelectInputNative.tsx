@@ -162,7 +162,7 @@ export const SelectInputNative: React.FC<SelectInputNativeProps> = ({
           {...selectProps}
           {...getFieldControlProps({
             className: classNames(inputProps.className, {
-              [fieldStyles.placeholder]: !value,
+              [fieldStyles.placeholder]: (value ?? '') === '',
             }),
             describedBy: classNames(
               inputProps['aria-describedby'],

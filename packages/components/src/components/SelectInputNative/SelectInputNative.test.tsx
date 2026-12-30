@@ -374,4 +374,18 @@ describe('SelectInputNative', () => {
       expect(selectParent?.getAttribute('class')).toContain('size-sm-hd');
     });
   });
+
+  test('only an empty value uses the placeholder color', () => {
+    const props = {
+      id: 'testId',
+      label: 'Count',
+      onChange: jest.fn(),
+      options: [{ value: 0, label: 'Zero' }],
+    };
+    const { rerender } = render(<SelectInputNative {...props} value={0} />);
+    expect(screen.getByLabelText('Count')).not.toHaveClass('placeholder');
+
+    rerender(<SelectInputNative {...props} value="" />);
+    expect(screen.getByLabelText('Count')).toHaveClass('placeholder');
+  });
 });

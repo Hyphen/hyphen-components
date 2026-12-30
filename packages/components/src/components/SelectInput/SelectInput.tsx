@@ -27,9 +27,18 @@ type SelectOption = {
 };
 type SelectGroupOptions = GroupBase<SelectOption>;
 
+// Keep these outside SelectInput: a new component on each render would remount
+// them, and the input would lose focus.
+const ClearIndicator = (
+  props: ClearIndicatorProps<SelectOption, boolean, SelectGroupOptions>
+) => (
+  <components.ClearIndicator {...props}>
+    <Icon name="remove" />
+  </components.ClearIndicator>
+);
+
 // react-select sets its own aria-describedby on the input, so add the error
-// message here. Keep this outside SelectInput: a new component on each render
-// would remount the input and lose focus.
+// message here.
 const Input = (
   props: InputProps<SelectOption, boolean, SelectGroupOptions>
 ) => (
@@ -272,14 +281,6 @@ export function SelectInput(props: SelectInputProps): React.ReactElement {
   );
 
   const inputClasses = classNames('react-select', { [styles.error]: error });
-
-  const ClearIndicator = (
-    props: ClearIndicatorProps<SelectOption, boolean, SelectGroupOptions>
-  ) => (
-    <components.ClearIndicator {...props}>
-      <Icon name="remove" />
-    </components.ClearIndicator>
-  );
 
   const Component =
     isCreatable && isAsync

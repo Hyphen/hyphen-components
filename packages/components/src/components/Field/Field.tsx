@@ -102,9 +102,6 @@ export const FieldClearButton = ({ onClear }: FieldClearButtonProps) => (
   <button
     type="button"
     onClick={onClear}
-    onKeyUp={(event) => {
-      if (event.keyCode === 13) onClear(event);
-    }}
     className={styles['clear-button']}
     data-testid="text-input-clear-button"
     aria-label="clear input"
