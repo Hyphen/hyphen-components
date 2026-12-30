@@ -104,7 +104,7 @@ const DropdownMenuShortcut = ({
   return (
     <span
       className={classNames(
-        'm-left-auto font-size-xs font-color-tertiary',
+        'm-left-auto font-size-xs font-color-secondary',
         className
       )}
       style={{ letterSpacing: '0.5px' }}

@@ -27,6 +27,7 @@ function Calendar({
           '--rdp-accent-color': 'var(--color-font-base)',
           '--rdp-accent-background-color':
             'var(--color-background-color-button-primary)',
+          '--rdp-weekday-opacity': '1',
           '--rdp-day-height': 'var(--size-dimension-4xl)',
           '--rdp-day-width': 'var(--size-dimension-4xl)',
           '--rdp-day_button-height': 'var(--size-dimension-4xl)',

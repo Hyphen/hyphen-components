@@ -186,7 +186,7 @@ export const SelectInputNative: React.FC<SelectInputNativeProps> = ({
           aria-required={selectIsRequired}
           value={value ?? ''}
           onChange={onChange}
-          color={!value ? 'disabled' : 'base'}
+          color={!value ? 'placeholder' : 'base'}
           autoFocus={autoFocus}
           disabled={selectIsDisabled}
           name={name}
@@ -200,7 +200,7 @@ export const SelectInputNative: React.FC<SelectInputNativeProps> = ({
               value={option.value}
               disabled={option.disabled ?? false}
               hidden={option.value === ''}
-              color={option.value === '' ? 'disabled' : 'base'}
+              color={option.value === '' ? 'placeholder' : 'base'}
             >
               {option.label}
             </Box>
