@@ -65,7 +65,9 @@ describe('style references', () => {
       .filter(({ file }) => file.endsWith('.tsx'))
       .flatMap(({ file, text }) =>
         [
-          ...text.matchAll(/import (\w+) from '(\.[^']+\.module\.scss)'/g),
+          ...text.matchAll(
+            /import (\w+) from ['"](\.[^'"]+\.module\.scss)['"]/g
+          ),
         ].flatMap(([, name, modulePath]) => {
           const scss = fs.readFileSync(
             path.resolve(path.dirname(file), modulePath),
@@ -76,7 +78,10 @@ describe('style references', () => {
           );
           const used = [
             ...text.matchAll(
-              new RegExp(`\\b${name}(?:\\.(\\w+)|\\['([^']+)'\\])`, 'g')
+              new RegExp(
+                `\\b${name}(?:\\.(\\w+)|\\[\\s*['"]([^'"]+)['"]\\s*\\])`,
+                'g'
+              )
             ),
           ].map((match) => match[1] ?? match[2]);
 
