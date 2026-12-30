@@ -304,6 +304,8 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
           <Box ref={ref}>
             <ReactModal
               isOpen={isOpen}
+              contentLabel={ariaLabel}
+              aria={{ labelledby: ariaLabelledBy }}
               overlayClassName={overlayClassnames}
               className={contentClassnames}
               onRequestClose={closeOnOverlayClick ? handleDismiss : undefined}
@@ -315,8 +317,6 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
               parentSelector={() => parentElement}
             >
               <Box
-                aria-label={ariaLabel}
-                aria-labelledby={ariaLabelledBy}
                 height="100"
                 data-testid="drawer-content"
                 className={className}

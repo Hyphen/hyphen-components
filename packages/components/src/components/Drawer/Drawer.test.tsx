@@ -45,7 +45,9 @@ describe('Drawer', () => {
     test('it applies the aria label', () => {
       renderDrawer();
       fireEvent.click(screen.getByText('Open drawer'));
-      expect(screen.getByLabelText('Test Drawer')).toBeInTheDocument();
+      expect(
+        screen.getByRole('dialog', { name: 'Test Drawer' })
+      ).toBeInTheDocument();
     });
 
     test('it opens and closes based on isOpen prop', () => {
@@ -533,8 +535,9 @@ describe('Drawer', () => {
         </Drawer>
       );
 
-      const drawer = screen.getByTestId('drawer-content');
-      expect(drawer).toHaveAttribute('aria-labelledby', 'drawer-title');
+      expect(
+        screen.getByRole('dialog', { name: 'Labelled Drawer' })
+      ).toBeInTheDocument();
     });
 
     test('allowPinchZoom prop is passed correctly', () => {
