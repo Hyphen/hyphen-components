@@ -51,11 +51,11 @@
       },
       "danger": {
         "value": "{color.base.red.600}",
-        "darkValue": "{color.base.red.500}"
+        "darkValue": "{color.base.red.400}"
       },
       "danger-input": {
         "value": "{color.base.grey.600}",
-        "darkValue": "{color.base.grey.600}"
+        "darkValue": "{color.base.grey.50}"
       },
       "danger-disabled": {
         "value": "{color.base.red.200}",
@@ -164,8 +164,8 @@
         "darkValue": "{color.base.purple.200}"
       },
       "badge-solid-orange": {
-        "value": "{color.base.white}",
-        "darkValue": "{color.base.white}"
+        "value": "{color.base.black}",
+        "darkValue": "{color.base.black}"
       },
       "badge-soft-orange": {
         "value": "{color.base.orange.700}",
@@ -215,8 +215,8 @@
         "darkValue": "{color.base.grey.50}"
       },
       "placeholder": {
-        "value": "{color.base.grey.300}",
-        "darkValue": "{color.base.grey.400}",
+        "value": "{color.base.grey.400}",
+        "darkValue": "{color.base.grey.300}",
         "comment": "Placeholder color for input fields"
       },
       "brand-yellow": {

@@ -31,12 +31,12 @@
   --INTERNAL_form-control-background-color: var(--color-background-primary);
   --INTERNAL_form-control-background-color-disabled: var(--color-base-grey-50);
   --INTERNAL_form-control-background-color-error: var(
-    --color-background-danger
+    --color-background-input-error
   );
   --INTERNAL_form-control-border-color: var(--color-border-default);
-  --INTERNAL_form-control-border-color-error: var(--color-base-red-100);
+  --INTERNAL_form-control-border-color-error: var(--color-border-input-error);
   --INTERNAL_form-control-border-color-error-disabled: var(
-    --color-base-red-100
+    --color-border-input-error
   );
   --INTERNAL_form-control-border-color-focus: var(--color-border-hover);
   --INTERNAL_form-control-border-color-hover: var(--color-border-hover);

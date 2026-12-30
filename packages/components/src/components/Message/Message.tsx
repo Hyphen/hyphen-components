@@ -130,7 +130,7 @@ export const MessageFooter = React.forwardRef<HTMLDivElement, BoxProps>(
         direction="row"
         gap="sm"
         fontSize="xs"
-        color="tertiary"
+        color="secondary"
         alignSelf={align === 'end' ? 'flex-end' : 'flex-start'}
         justifyContent={align === 'end' ? 'flex-end' : 'flex-start'}
         {...props}

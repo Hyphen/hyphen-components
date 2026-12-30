@@ -58,7 +58,7 @@ export const RangeInput: FC<InputRangeProps> = ({
       onChange={onChange}
       disabled={isDisabled}
       style={{
-        background: `linear-gradient(to right, var(--color-base-grey-400) ${currentProgress}%, var(--color-base-grey-700) ${currentProgress}%)`,
+        background: `linear-gradient(to right, var(--color-font-base) ${currentProgress}%, var(--color-background-slider) ${currentProgress}%)`,
       }}
     />
   );

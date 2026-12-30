@@ -25,6 +25,11 @@
         "value": "{color.base.red.300}",
         "darkValue": "{color.base.red.200}"
       },
+      "input-error": {
+        "value": "{color.base.red.100}",
+        "darkValue": "{color.base.red.900}",
+        "comment": "Border for form fields with a validation error"
+      },
       "warning": {
         "value": "{color.base.yellow.300}",
         "darkValue": "{color.base.yellow.200}"
@@ -90,8 +95,8 @@
         "darkValue": "{color.base.grey.600}"
       },
       "badge-solid-blue": {
-        "value": "{color.base.blue.600}",
-        "darkValue": "{color.base.blue.600}"
+        "value": "{color.base.blue.700}",
+        "darkValue": "{color.base.blue.700}"
       },
       "badge-surface-blue": {
         "value": "{color.base.blue.300}",
@@ -102,8 +107,8 @@
         "darkValue": "{color.base.blue.700}"
       },
       "badge-solid-green": {
-        "value": "{color.base.green.600}",
-        "darkValue": "{color.base.green.600}"
+        "value": "{color.base.green.700}",
+        "darkValue": "{color.base.green.700}"
       },
       "badge-surface-green": {
         "value": "{color.base.green.300}",
@@ -126,8 +131,8 @@
         "darkValue": "{color.base.yellow.700}"
       },
       "badge-solid-red": {
-        "value": "{color.base.red.600}",
-        "darkValue": "{color.base.red.600}"
+        "value": "{color.base.red.700}",
+        "darkValue": "{color.base.red.700}"
       },
       "badge-surface-red": {
         "value": "{color.base.red.300}",
@@ -138,8 +143,8 @@
         "darkValue": "{color.base.red.700}"
       },
       "badge-solid-purple": {
-        "value": "{color.base.purple.600}",
-        "darkValue": "{color.base.purple.600}"
+        "value": "{color.base.purple.700}",
+        "darkValue": "{color.base.purple.700}"
       },
       "badge-surface-purple": {
         "value": "{color.base.purple.300}",
@@ -202,7 +207,7 @@
         "darkValue": "{color.base.grey.100}"
       },
       "toast-error": {
-        "value": "{color.base.red.600}"
+        "value": "{color.base.red.700}"
       },
       "checkbox": {
         "value": "{color.base.grey.400}",

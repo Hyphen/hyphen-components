@@ -25,9 +25,14 @@
         "value": "{color.base.red.50}",
         "darkValue": "{color.base.red.50}"
       },
+      "input-error": {
+        "value": "{color.base.red.50}",
+        "darkValue": "#3c2424",
+        "comment": "Fill for form fields with a validation error"
+      },
       "error": {
-        "value": "{color.base.red.500}",
-        "darkValue": "{color.base.red.500}",
+        "value": "{color.base.red.600}",
+        "darkValue": "{color.base.red.600}",
         "description": "Use this color for error messages and error states."
       },
       "warning": {
@@ -83,16 +88,16 @@
         "darkValue": "{color.base.grey.500}"
       },
       "button-danger": {
-        "value": "{color.base.red.500}",
-        "darkValue": "{color.base.red.500}"
-      },
-      "button-danger-hover": {
         "value": "{color.base.red.600}",
         "darkValue": "{color.base.red.600}"
       },
-      "button-danger-active": {
+      "button-danger-hover": {
         "value": "{color.base.red.700}",
         "darkValue": "{color.base.red.700}"
+      },
+      "button-danger-active": {
+        "value": "{color.base.red.800}",
+        "darkValue": "{color.base.red.800}"
       },
       "button-success": {
         "value": "{color.base.green.600}",
@@ -119,8 +124,8 @@
         "darkValue": "{color.base.grey.600}"
       },
       "badge-solid-blue": {
-        "value": "{color.base.blue.500}",
-        "darkValue": "{color.base.blue.500}"
+        "value": "{color.base.blue.600}",
+        "darkValue": "{color.base.blue.600}"
       },
       "badge-soft-blue": {
         "value": "{color.base.blue.50}",
@@ -131,8 +136,8 @@
         "darkValue": "{color.base.blue.900}"
       },
       "badge-solid-green": {
-        "value": "{color.base.green.500}",
-        "darkValue": "{color.base.green.500}"
+        "value": "{color.base.green.600}",
+        "darkValue": "{color.base.green.600}"
       },
       "badge-soft-green": {
         "value": "{color.base.green.50}",
@@ -155,8 +160,8 @@
         "darkValue": "{color.base.yellow.900}"
       },
       "badge-solid-red": {
-        "value": "{color.base.red.500}",
-        "darkValue": "{color.base.red.500}"
+        "value": "{color.base.red.600}",
+        "darkValue": "{color.base.red.600}"
       },
       "badge-soft-red": {
         "value": "{color.base.red.50}",
@@ -167,8 +172,8 @@
         "darkValue": "{color.base.red.900}"
       },
       "badge-solid-purple": {
-        "value": "{color.base.purple.500}",
-        "darkValue": "{color.base.purple.500}"
+        "value": "{color.base.purple.600}",
+        "darkValue": "{color.base.purple.600}"
       },
       "badge-soft-purple": {
         "value": "{color.base.purple.50}",
@@ -246,7 +251,7 @@
         "darkValue": "{color.base.grey.50}"
       },
       "toast-error": {
-        "value": "{color.base.red.500}"
+        "value": "{color.base.red.600}"
       },
       "tooltip": {
         "value": "{color.base.grey.700}",
