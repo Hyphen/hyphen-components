@@ -229,6 +229,12 @@
     appearance: none;
     padding: var(--field-padding-y) var(--field-padding-right)
       var(--field-padding-y) var(--field-padding);
+
+    /* Some browsers draw the open menu in their own light colors. */
+    option {
+      background-color: form-control('background-color');
+      color: form-control('font-color');
+    }
   }
 
   /* The two strokes of the chevron. */
