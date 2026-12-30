@@ -1,0 +1,70 @@
+name: Visual Diff
+
+# Screenshots every story on the base branch and on the pull request, then
+# compares them. Free alternative to Chromatic: no snapshot limits and no
+# reference images to store.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+concurrency:
+  group: visual-diff-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  visual-diff:
+    name: Visual Diff
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Only adding the label approves the current commit. A label left over from
+      # an earlier commit must not count, whatever triggered this run.
+      APPROVED: ${{ github.event.action == 'labeled' && github.event.label.name == 'visual-change-approved' }}
+    steps:
+      # GitHub checks out the pull request merged into its base branch, so the
+      # first parent is the exact base commit to compare with.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: pnpm/setup@5d160c5bc68a09337ad0d5654e237e03253b5879 # v1
+        with:
+          install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - name: Install dependencies
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" HEAD^1
+          pnpm install --frozen-lockfile
+          pnpm --dir "$RUNNER_TEMP/base" install --frozen-lockfile
+      - name: Build Storybook for the base branch
+        run: pnpm --dir "$RUNNER_TEMP/base" build-storybook
+      - name: Build Storybook for the pull request
+        run: pnpm build-storybook
+      - name: Compare screenshots
+        run: |
+          node packages/components/scripts/visual-diff/run.cjs \
+            "$RUNNER_TEMP/base/packages/components/storybook-static" \
+            packages/components/storybook-static \
+            "$RUNNER_TEMP/visual-diff" \
+            ${{ env.APPROVED == 'true' && '--allow-changes' || '' }}
+      - name: Write summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/visual-diff/summary.md" ]; then
+            cat "$RUNNER_TEMP/visual-diff/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff
+          path: ${{ runner.temp }}/visual-diff
+          if-no-files-found: ignore
+          retention-days: 14
